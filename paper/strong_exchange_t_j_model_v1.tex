@@ -1,0 +1,208 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\Sb}{\mathbf{S}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[Strong exchange separates electrons and holes in the $t$-$J$ model]{Strong Exchange Separates Electrons and Holes in the $t$-$J$ Model into Two Phases at Every Density}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82B26, 82D40}
+\keywords{$t$-$J$ model, phase separation, strong exchange, Heisenberg antiferromagnet, reflection positivity, chessboard estimate, doped antiferromagnet, ground state energy, edge-isoperimetric inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25589226}{December 24, 2026, 05:24 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MZVVV.PCZDB}{mathpreprints.org/MZVVV.PCZDB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the $t$-$J$ model on the cubic lattice in any dimension $d\ge1$, with nearest neighbor hops $t$ and exchange $J$, at large values of $J/\abs t$. This is not the regime of the strongly repulsive Hubbard model, where $J/\abs t$ is small. We prove that for $J>16d(2d-1)\abs t$ it separates into two phases, the antiferromagnet without holes and the empty lattice, at every density of holes $0<\delta<1$: the energy per site in the thermodynamic limit is exactly $(1-\delta)$ times the energy per site of the Heisenberg antiferromagnet without holes. In the ground states the expected number of bonds between electrons and holes is at most a constant times the smallest possible number, and the expected fraction of the holes outside of the $n$ largest clusters is at most a constant times $n^{-1/d}$, uniformly in the size of the lattice. The proof uses that for fixed positions of the holes the exchange energy is reflection positive.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MZVVV.PCZDB}{mathpreprints.org/MZVVV.PCZDB} and \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 05:24 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25589226}{doi:10.5281/zenodo.25589226} (latest \href{https://doi.org/10.5281/zenodo.25589225}{25589225}) \textperiodcentered{} \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Results}
+Let $d\ge1$, let $L$ be a multiple of $4$, let $\Lambda=(\Z/L\Z)^d$, $N=L^d$, $J>0$ and $t\in\mathbb R$. On the space of electrons on $\Lambda$ without doubly occupied sites we consider
+\begin{equation}\label{eq:H}
+ H=-t\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)-J\sum_{\langle x,y\rangle}P_{xy},\qquad P_{xy}=\tfrac14n_xn_y-\Sb_x\cdot\Sb_y ,
+\end{equation}
+where the hops to occupied sites are excluded. So $P_{xy}$ is the projection onto the singlet of the spins at $x$ and $y$, and it is zero if one of the two sites is empty. Let $E(N_e)$ be the lowest energy with $N_e$ electrons, and let
+\[
+ a_L=\frac{-E(N)}{JN},\qquad a=\lim_{L\to\infty}a_L .
+\]
+The limit exists by a comparison with large boxes, because $0\le P_{xy}\le1$. So $-aJ$ is the energy per site of the Heisenberg Hamiltonian $-J\sum P_{xy}$, which contains the constant $-\frac J4$ for every bond. For a set $S\subset\Lambda$ let $b(S)$ be the number of the bonds with exactly one end in $S$, and let $\mathsf B$ be the operator with the value $b(S)$ if $S$ is the set of the occupied sites. This is the number of the bonds between electrons and holes. Let $b_{\min}(n)$ be the smallest value of $b(S)$ for sets $S$ with $n$ elements.
+
+\begin{theorem}\label{thm:main}
+Let $\lambda_L=\frac1{2d}\big(a_L-\frac d2\big)$. Then for $N_e$ electrons
+\begin{equation}\label{eq:main}
+ H\ \ge\ -a_LJN_e+(\lambda_LJ-\abs t)\,\mathsf B ,
+\end{equation}
+and
+\begin{equation}\label{eq:gap}
+ a_L\ge\frac d2+\frac1{8(2d-1)},\qquad\lambda_L\ge\frac1{16d(2d-1)} .
+\end{equation}
+\end{theorem}
+
+Let $\lambda=\lim_{L\to\infty}\lambda_L=\frac1{2d}(a-\frac d2)$. If the electrons are placed on a set $S$ with $b(S)=b_{\min}(N_e)$, we get an upper bound for the energy. This gives the following result.
+
+\begin{corollary}\label{cor:energy}
+Let $\lambda_LJ>\abs t$, for example $J>16d(2d-1)\abs t$. Then
+\[
+ (\lambda_LJ-\abs t)\,b_{\min}(N_e)\ \le\ E(N_e)+a_LJN_e\ \le\ \frac{a_L}{2d}\,J\,b_{\min}(N_e),
+\]
+and in every ground state $\langle\mathsf B\rangle\le\gamma_L\,b_{\min}(N_e)$ with $\gamma_L=\frac{a_L}{2d}\,\frac J{\lambda_LJ-\abs t}$. In particular, if $\lambda J>\abs t$, $L\to\infty$ and $N_e/N\to1-\delta$ with $0\le\delta\le1$, then
+\[
+ \frac{E(N_e)}N\ \longrightarrow\ -aJ(1-\delta) .
+\]
+\end{corollary}
+
+So the energy per site is an affine function of the density on the whole interval, for every fixed $J$ and $t$ in this range. The two phases are the antiferromagnet without holes and the empty lattice. Relative to the finite-volume reference energy $-a_LJN_e$, the correction is bounded above and below by explicit positive multiples of $b_{\min}(N_e)$. The bound for $\mathsf B$ shows that this is a separation in space.
+
+\begin{corollary}\label{cor:cluster}
+Let $\lambda_LJ>\abs t$, and consider a ground state with $h$ holes, $1\le h\le N-1$. A cluster is a connected component of the set of the holes.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item If $d=1$, then the mean number of the clusters is at most $\gamma_L$.
+\item Let $0<\eta\le1$. The mean number of the holes that lie in clusters with less than $\eta h$ holes is at most $C_d\,\gamma_L\,\eta^{1/d}\,h$, where $C_d$ depends only on $d$.
+\end{enumerate}
+The same holds for the electrons in place of the holes.
+\end{corollary}
+
+In every configuration there are at most $\eta^{-1}$ clusters with at least $\eta h$ holes. For $\eta=1/n$, every cluster outside of the $n$ largest clusters has fewer than $h/n$ holes. So the expected fraction of the holes outside of the $n$ largest clusters is at most $C_d\gamma_Ln^{-1/d}$. If $\lambda J>\abs t$, then the numbers $\gamma_L$ converge as $L\to\infty$. So this bound is uniform in $L$ for all large $L$, and for all $L$ if $J>16d(2d-1)\abs t$. We do not show that there is only one large cluster.
+
+The constants in these results are not optimal. For the following ratios assume $t\ne0$. The case $t=0$ is already covered by the preceding results. For $d=1$ we have $a=\ln2$ \cite{Hulthen}. For $d=2$ and $d=3$ we use the numerical estimates $a\approx1.16944$ \cite{Sandvik} and $a\approx1.65233$ \cite{VC}, which are not rigorous bounds. With these numbers $\lambda J>\abs t$ holds if
+\[
+ \frac J{\abs t}>10.4\ (d=1),\qquad\frac J{\abs t}>23.7\ (d=2),\qquad\frac J{\abs t}>39.4\ (d=3).
+\]
+The condition $J>16d(2d-1)\abs t$ does not need them. In the other direction, a small density $n$ of electrons with parallel spins has the energy $-2d\abs t\,n+O(n^{1+2/d})$ per site, because these are free fermions. So for $J<2d\abs t/a$ the energy per site is strictly below $-aJ(1-\delta)$ when $\delta$ is close to $1$. With the same values of $a$ this number is larger than $2.88\abs t$, $3.42\abs t$ and $3.63\abs t$ for $d=1,2,3$. Bound pairs of electrons give more. For $d=1$ and $J>2\abs t$ two electrons on $\Z$ in the singlet state have the lowest energy $-J-4t^2/J$. We put one such pair into each of many long intervals and see that the energy per site is strictly below $-aJ(1-\delta)$ for $\delta$ close to $1$ also if $2\abs t<J<2\abs t(2\ln2-1)^{-1/2}$, and this number is larger than $3.21\abs t$. If the equality holds for all $\delta$ at some value $J_0$ of $J$, then it holds at all $J_1\ge J_0$. In fact, by Lemma~\ref{lem:static} below $\sum P_{xy}\le a_LN_e$, so $H(J_1)\ge H(J_0)-(J_1-J_0)a_LN_e$, and the upper bound in Corollary~\ref{cor:energy} holds for all $J>0$. So there is a threshold for the complete separation, and it lies between these numbers. For $d=2$ the transition to complete phase separation was found numerically at $J\approx3.4367\,\abs t$ \cite{HM95}, and $s$-wave pairs of electrons evaporate from the region with a high density of electrons when $J$ decreases below this value \cite{HM}. For $d=1$ the separation was found to begin at values of $J/t$ between $2.5$ and $3.5$, depending on the density \cite{Ogata}.
+
+Emery, Kivelson and Lin \cite{EKL} argued that in two dimensions a small density of holes separates from the antiferromagnet for every value of $J/t$, and that above a critical value of $J$ the phase with the holes contains no electrons. The limit $J\gg t$ was studied in \cite{KEL}. For large $J/t$ this is generally accepted, but we do not know of an earlier proof. For small $J/t$, the case that belongs to the Hubbard model at strong repulsion, our proof does not say anything. There, in a proposed state with two phases, the region that contains the holes is a ferromagnetic metal. Set $g=J/\abs t$ and $R=g^{-1/(d+2)}$. For $d=3$ and $d=2$, respectively, \cite[Theorem 1.2]{II} and \cite[Theorem 1.2]{III} prove that the doping energy of this state is optimal to leading order, for the Hubbard model with $J=4\abs t^2/U$, and for the $t$-$J$ model, in the joint limit $g\to0$, $L/R\to\infty$, and $(h/L^d)R^d\to c$, with $0<c<\rho_*$, where $\rho_*$ is defined in the corresponding reference and $h$ is the number of the holes. Here the doping energy means the shifted quantity defined in those references. For the $t$-$J$ model it is $[E(N-h)-E(N)]/h+2d\abs t$ per hole. This does not by itself identify the phases of the exact ground states. For $J/t$ of order one the question is open. For the Falicov--Kimball model there are rigorous results on the segregation of the two kinds of particles \cite{FLU}. For classical spin systems with annealed dilution, aggregation was studied with chessboard estimates in \cite{CKS}. Lemma~\ref{lem:static} shows that empty sites attract each other in the quantum antiferromagnet at zero temperature.
+
+The proof of Theorem~\ref{thm:main} uses only that a hop connects two sets $S$ with bonds between $S$ and its complement. So it holds for bosons with spin $\frac12$ and a hard core as well, for complex amplitudes $t_{xy}$ with $\abs{t_{xy}}\le\abs t$, and, with another constant, for hops of a finite range. In the last case one uses that a path of bonds from an occupied to an empty site contains a bond between $S$ and its complement. For fixed $d$ and $r$, assume that the Hermitian hopping amplitudes vanish beyond graph distance $r$ and satisfy $\abs{t_{xy}}\le\abs t$. The number of possible hops is at most $C_{d,r}\,b(S)$. Consequently, \eqref{eq:main} holds with its kinetic coefficient $\abs t$ replaced by $C_{d,r}\abs t$. The estimate \eqref{eq:gap} is unchanged.
+
+\section{Proofs}
+
+\subsection{Reflection positivity with holes}
+For $S\subset\Lambda$ let $\cH_S=(\C^2)^{\otimes S}$, and let $A(S)$ be the largest eigenvalue of $\sum_{\langle x,y\rangle\subset S}P_{xy}$ on $\cH_S$. So $A(\Lambda)=a_LN$.
+
+We cut the torus by two hyperplanes, perpendicular to one of the coordinate directions and halfway between lattice sites, into two halves $\Lambda_-$ and $\Lambda_+$ of equal size. Let $\vartheta$ be the reflection that exchanges them. A set $S\subset\Lambda$ is described by $S_-=S\cap\Lambda_-$ and $S_+=\vartheta(S\cap\Lambda_+)$, two subsets of $\Lambda_-$, and we write $A(S)=A(S_-,S_+)$.
+
+\begin{lemma}\label{lem:RP}
+$A(S_-,S_+)\le\frac12A(S_-,S_-)+\frac12A(S_+,S_+)$.
+\end{lemma}
+\begin{proof}
+This is the argument of \cite{DLS,KLS}, and we only have to see that the sets may be different. We identify the spins in $S\cap\Lambda_+$ with those in $S_+$. Let $\Theta$ be the time reversal on $\cH_{S_\pm}$, an antiunitary map with $\Theta\Sb_x\Theta^{-1}=-\Sb_x$. Let $\partial$ be the set of the $x\in\Lambda_-$ for which $x$ and $\vartheta x$ are neighbors. For $x\in\partial\cap S_-\cap S_+$
+\[
+ P_{x,\vartheta x}=\tfrac14+\sum_{a=1}^3S^a_x\otimes\Theta S^a_x\Theta^{-1}\qquad\text{on }\cH_{S_-}\otimes\cH_{S_+} .
+\]
+If $x\in\partial$ belongs to only one of the two sets, there is no such term. The other terms are $D_-\otimes1$ and $1\otimes D_+$, where $D_\pm$ is the sum of the $P_{xy}$ over the bonds in $S_\pm$, and $\Theta D_\pm\Theta^{-1}=D_\pm$. Let $\psi\in\cH_{S_-}\otimes\cH_{S_+}$ be a normalized vector. By the Schmidt decomposition there are orthonormal vectors $u_k\in\cH_{S_-}$ and $v_k\in\cH_{S_+}$ and $s_k>0$ with $\psi=\sum_ks_ku_k\otimes\Theta v_k$ and $\sum_ks_k^2=1$. For self-adjoint $X$ on $\cH_{S_-}$ and $Y$ on $\cH_{S_+}$
+\[
+ \ip\psi{X\otimes\Theta Y\Theta^{-1}\,\psi}=\sum_{k,l}s_ks_l\ip{u_k}{Xu_l}\overline{\ip{v_k}{Yv_l}}\le\frac12\sum_{k,l}s_ks_l\abs{\ip{u_k}{Xu_l}}^2+\frac12\sum_{k,l}s_ks_l\abs{\ip{v_k}{Yv_l}}^2 .
+\]
+On $\cH_{S_-}\otimes\cH_{S_-}$ with $\psi_-=\sum_ks_ku_k\otimes\Theta u_k$ the first sum on the right side is the expectation of $X\otimes\Theta X\Theta^{-1}$, and similarly the second sum is the expectation of $Y\otimes\Theta Y\Theta^{-1}$ in $\psi_+=\sum_ks_kv_k\otimes\Theta v_k$. We use this with $X$ and $Y$ both given by $S_x^a$. The terms with $D_\pm$ have the expectations $\sum_ks_k^2\ip{u_k}{D_-u_k}$ and $\sum_ks_k^2\ip{v_k}{D_+v_k}$, and in $\psi_-$ and $\psi_+$ each of them occurs twice. So the expectation of $\sum P_{xy}$ in $\psi$ is at most half of the sum of the expectations in $\psi_-$ and $\psi_+$. There we have added the terms with $x\in\partial$ that belong to only one of the sets $S_\pm$, and they are nonnegative.
+\end{proof}
+
+\subsection{Blocks of two sites}
+We fix a coordinate direction and divide $\Lambda$ into blocks of two neighbors in this direction. There are two ways to do this. In the fixed direction we use only the hyperplanes between blocks, and in the other directions all hyperplanes halfway between lattice sites. The reflections at these hyperplanes map blocks to blocks, and we can identify all blocks with one block $Q_0$ by a sequence of such reflections. The result does not depend on the sequence, because $\frac L2$ and $L$ are even. For $c\subset Q_0$ let $S_c\subset\Lambda$ be the set that has the content $c$ in every block. Every $S\subset\Lambda$ has contents $c_Q(S)\subset Q_0$ in the blocks $Q$.
+
+\begin{lemma}\label{lem:chess}
+$A(S)\le\sum_Q\frac2N\,A\big(S_{c_Q(S)}\big)$ for every $S\subset\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $g(S)$ be the difference of the left and the right side. The reflections do not change the contents of the blocks. So Lemma~\ref{lem:RP} gives $g(S_-,S_+)\le\frac12g(S_-,S_-)+\frac12g(S_+,S_+)$, and if $S$ is a maximizer of $g$, then the two reflected sets are maximizers as well. For a coordinate direction we consider the layers of blocks perpendicular to it. Their number $n$ is even. Let $k$ be the largest number of consecutive layers with equal contents that occurs in a maximizer. If $k<n$, we take a hyperplane at the end of such a sequence of layers and reflect the half of the torus that contains $\min(k,\frac n2)$ of these layers. This gives a maximizer with $2\min(k,\frac n2)>k$ consecutive equal layers, a contradiction. So there is a maximizer whose contents do not depend on the first coordinate of the blocks. We repeat this for the other directions within the set of the maximizers that already have the property for the previous directions. The reflections in the new direction do not destroy it. In the end there is a maximizer of the form $S_c$, and $g(S_c)=0$. So $g\le0$.
+\end{proof}
+
+\begin{lemma}\label{lem:static}
+$A(S)\le a_L\abs S-\lambda_L\,b(S)$ for every $S\subset\Lambda$.
+\end{lemma}
+\begin{proof}
+If $c=Q_0$, then $S_c=\Lambda$ and $\frac2NA(S_c)=2a_L$. If $c=\emptyset$, then $A(S_c)=0$. Let $c$ consist of one site. In the fixed direction the pattern $S_c$ has pairs of occupied and pairs of empty layers. So every site in $S_c$ has $2d-1$ neighbors in $S_c$. For a spin $\Sb_0$ and $z$ other spins with the sum $\Sb'$ the largest eigenvalue of $\sum_{i=1}^zP_{0i}=\frac z4-\Sb_0\cdot\Sb'$ is $\frac z4+\frac12(\frac z2+1)=\frac{z+1}2$. This is the bound of Anderson \cite{Anderson}. We use it for $z=2d-1$. Since every bond has two ends, $A(S_c)\le\frac12\cdot\frac N2\cdot d$ and $\frac2NA(S_c)\le\frac d2$.
+
+By Lemma~\ref{lem:chess} $A(S)$ is at most the sum of $2a_L$ over the blocks with two sites in $S$ and of $\frac d2$ over the blocks with one site in $S$. This is $a_L\abs S-(a_L-\frac d2)b'(S)$, where $b'(S)$ is the number of the blocks with exactly one site in $S$. We take the average over the $d$ directions and the two ways to divide $\Lambda$ into blocks. Every bond is a block in exactly one of these $2d$ cases. So the average of $b'(S)$ is $\frac1{2d}b(S)$.
+\end{proof}
+
+\subsection{Proof of the theorem and the corollaries}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\psi=\sum_S\psi_S$ be a state with $N_e$ electrons, where $S$ is the set of the occupied sites in $\psi_S$. The exchange term does not change $S$, so by Lemma~\ref{lem:static} its expectation is at least $-J\sum_S(a_LN_e-\lambda_Lb(S))\norm{\psi_S}^2$. The hop over a bond $\beta$ maps $\psi_S$ to zero, unless $\beta$ has exactly one end in $S$. In this case it moves the electron to the other end of $\beta$. This is a unitary map from the states with the occupied set $S$ to the states with another set $S^\beta$, and $(S^\beta)^\beta=S$. So
+\[
+ \Big|\Big\langle\psi,\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)\psi\Big\rangle\Big|\le\sum_\beta\sum_S\norm{\psi_{S^\beta}}\norm{\psi_S}\le\sum_\beta\sum_S\norm{\psi_S}^2=\sum_Sb(S)\norm{\psi_S}^2 ,
+\]
+where $\beta$ and $S$ run over the pairs for which $\beta$ has exactly one end in $S$. This proves \eqref{eq:main}.
+
+For \eqref{eq:gap} we divide $\Lambda$ into pairs of neighbors and take the product of the states $\cos\varphi\,\lvert\uparrow\downarrow\rangle-\sin\varphi\,\lvert\downarrow\uparrow\rangle$ of the pairs, where the first spin is on the even sublattice. Let $s=\sin2\varphi$. The expectation of $\Sb_x\cdot\Sb_y$ is $-\frac14-\frac s2$ for the bond of a pair, and $-\frac14\cos^22\varphi=-\frac14(1-s^2)$ for every other bond. There are $\frac N2$ pair bonds and $(2d-1)\frac N2$ remaining bonds. So
+\[
+ 2a_L\ge\frac{2d}4+\frac14+\frac s2+\frac{2d-1}4(1-s^2)=d+\frac s2-\frac{2d-1}4s^2 .
+\]
+With $s=\frac1{2d-1}$ this is $d+\frac1{4(2d-1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:energy}]
+The lower bound follows from \eqref{eq:main}. The ground state of the Heisenberg antiferromagnet on $\Lambda$ is unique \cite{LM}. So it is invariant under the symmetries of $\Lambda$, and the expectation of $P_{xy}$ is $a_L/d$ for every bond. The number of the bonds with at least one end outside of a set $S$ is $d\,\abs{\Lambda\setminus S}+\frac12b(S)$. The restriction of this state to the spins in $S$ is a density matrix on $\cH_S$, so
+\begin{equation}\label{eq:trial}
+ A(S)\ge a_LN-\frac{a_L}d\Big(d\,\abs{\Lambda\setminus S}+\tfrac12b(S)\Big)=a_L\abs S-\frac{a_L}{2d}\,b(S) .
+\end{equation}
+For a set $S$ with $N_e$ elements we take a state of $\cH_S$ with the largest value of the exchange. The expectation of the hops in it is zero. So $E(N_e)\le-JA(S)$, for all $J>0$, and we choose the best $S$. Together with \eqref{eq:main} this proves the bound for $\langle\mathsf B\rangle$ in a ground state. Since $b_{\min}(n)\le CN^{1-1/d}$ for all $n$, the last claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cluster}]
+Let $T$ be the set of the empty sites, $\abs T=h$, and let $T_1,T_2,\dots$ be its connected components. A neighbor of a site in $T_i$ that does not belong to $T_i$ does not belong to $T$. So $b(T)=\sum_ib(T_i)$. For $d=1$ every $b(T_i)$ is $2$, and $b_{\min}(N_e)=2$. This proves (i). For (ii) we may assume $\eta\le\frac12$, because $\gamma_L\ge\frac{a_L}{2d\lambda_L}\ge1$, and so the claim is trivial for $\eta>\frac12$ and $C_d\ge2$. There are $c,C>0$, depending on $d$, such that $b(S)\ge c\abs S^{1-1/d}$ for all $S\subset\Lambda$ with $0<\abs S\le\frac N2$, see \cite{BL,DS}, and $b_{\min}(n)\le Cn^{1-1/d}$ for $1\le n\le N$. If $\abs{T_i}<\eta h$, then $\abs{T_i}\le\frac N2$. So
+\[
+ \sum_{\abs{T_i}<\eta h}\abs{T_i}\le(\eta h)^{1/d}\sum_{\abs{T_i}<\eta h}\abs{T_i}^{1-1/d}\le\frac{(\eta h)^{1/d}}c\,b(T) .
+\]
+We take the expectation in the ground state and use Corollary~\ref{cor:energy} and $b_{\min}(N_e)=b_{\min}(h)\le Ch^{1-1/d}$. The proof for the electrons is the same.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Anderson} P. W. Anderson, Limits on the energy of the antiferromagnetic ground state, Phys. Rev. \textbf{83} (1951), 1260.
+\bibitem{BL} B. Bollob\'as and I. Leader, Edge-isoperimetric inequalities in the grid, Combinatorica \textbf{11} (1991), 299--314.
+\bibitem{CKS} L. Chayes, R. Koteck\'y and S. B. Shlosman, Aggregation and intermediate phases in dilute spin systems, Comm. Math. Phys. \textbf{171} (1995), 203--232.
+\bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, J. Stat. Phys. \textbf{18} (1978), 335--383.
+\bibitem{DS} S. Diskin and W. Samotij, Isoperimetry in product graphs, preprint, 2024, arXiv:2407.02058.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{HM95} C. S. Hellberg and E. Manousakis, Two-dimensional $t$-$J$ model at low electron density, Phys. Rev. B \textbf{52} (1995), 4639--4642.
+\bibitem{Hulthen} L. Hulth\'en, \"Uber das Austauschproblem eines Kristalles, Ark. Mat. Astron. Fys. \textbf{26A} (1938), no. 11, 1--106.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{HM} C. S. Hellberg and E. Manousakis, Phase separation at all interaction strengths in the $t$-$J$ model, Phys. Rev. Lett. \textbf{78} (1997), 4609--4612.
+\bibitem{KEL} S. A. Kivelson, V. J. Emery and H. Q. Lin, Doped antiferromagnets in the weak-hopping limit, Phys. Rev. B \textbf{42} (1990), 6523--6530.
+\bibitem{KLS} T. Kennedy, E. H. Lieb and B. S. Shastry, Existence of N\'eel order in some spin-$\frac12$ Heisenberg antiferromagnets, J. Stat. Phys. \textbf{53} (1988), 1019--1030.
+\bibitem{LM} E. Lieb and D. Mattis, Ordering energy levels of interacting spin systems, J. Math. Phys. \textbf{3} (1962), 749--751.
+\bibitem{Ogata} M. Ogata, M. U. Luchini, S. Sorella and F. F. Assaad, Phase diagram of the one-dimensional $t$-$J$ model, Phys. Rev. Lett. \textbf{66} (1991), 2388--2391.
+\bibitem{Sandvik} A. W. Sandvik, High-precision ground state parameters of the two-dimensional spin-1/2 Heisenberg model on the square lattice, J. Stat. Mech. (2026), 043101.
+\bibitem{VC} P. C. G. Vlaar and P. Corboz, Simulation of three-dimensional quantum systems with projected entangled-pair states, Phys. Rev. B \textbf{103} (2021), 205137.
+\end{thebibliography}
+
+\end{document}
