@@ -1,0 +1,208 @@
+version: v0.4
+project:
+  name: >-
+    Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density
+  description: >-
+    Six compared core theorems formalizing all main results of the paper on exact phase separation
+    in the projected t-J model on the d-dimensional periodic cubic lattice (Z/LZ)^d (d >= 1, L > 0
+    with 4 | L, N = L^d): Theorem 1.1, Corollary 1.2 (finite volume and thermodynamic limit),
+    Corollary 1.3 parts (i) and (ii), and the abstract outside-n-largest-clusters bound (with an
+    added electron counterpart). Six additional results (the Section 1 exchange-density limit,
+    Lemmas 2.1-2.3, the Section 1 finite-range complex hopping extension, and finite-volume
+    ground-state existence) are proved in the same StrongExchangeTJ library and checked by Lean 4
+    and PrintAxioms.lean without being listed in comparator.json. Theorem 1.1 requires no bound on
+    |t|/J; the finite-volume corollaries require |t| < lambda_L J, the thermodynamic limit
+    requires |t| < lambda J, and the abstract n-largest-clusters bound is stated for
+    J > 16 d (2d - 1) |t|. The fermionic Fock space with Jordan-Wigner signs, no-double-occupancy
+    projection Pi, Hamiltonian H = -t Pi (sum_{<x,y>,sigma} (c^dag_{x,sigma} c_{y,sigma} +
+    c^dag_{y,sigma} c_{x,sigma})) Pi - J sum_{<x,y>} P_{xy} summed over undirected nearest-neighbor
+    bonds of (Z/LZ)^d, spin-1/2 operators S_x^a = (1/2) sum_{sigma,tau} c^dag_{x,sigma}
+    sigma^a_{sigma,tau} c_{x,tau}, Heisenberg singlet projection P_{xy} = (1/4) n_x n_y - S_x . S_y
+    (including the -(J/4) n_x n_y offset relative to +J sum S_x . S_y), boundary operator B
+    (diagonal in site occupancy with eigenvalue b(S) = |{(x,y) in S x (Lambda \ S) : x ~ y}|),
+    b_min(n) = min_{|S|=n} b(S), A(S) = max eigenvalue of sum_{<x,y> subseteq S} P_{xy} on H_S,
+    a_L = A(Lambda)/N, lambda_L = (a_L - d/2)/(2d), lambda = (a - d/2)/(2d),
+    gamma_L = (a_L/(2d))(J/(lambda_L J - |t|)), ground energies E(N_e), density-operator ground
+    states (trace-1 positive operators supported in the N_e-electron sector, covering pure and
+    mixed states), and connected-component cluster observables in the periodic torus graph are
+    defined concretely. Proved and compared in RegistryChallenge.lean: (1) Theorem 1.1 (operator
+    lower bound H >= -a_L J N_e + (lambda_L J - |t|) B and dimer trial state bounds
+    a_L >= d/2 + 1/(8(2d-1)), lambda_L >= 1/(16 d (2d-1))); (2) Corollary 1.2 (for J > 0,
+    0 <= N_e <= L^d, and |t| < lambda_L J, two-sided finite-volume bounds in terms of b_min(N_e)
+    and ground-state <B> <= gamma_L b_min(N_e); and for J > 0, |t| < lambda J, 0 <= delta <= 1,
+    and L_k -> infty with L_k > 0, 4 | L_k, N_e(k) <= L_k^d, and N_e(k)/L_k^d -> 1 - delta,
+    thermodynamic limit E(N_e(k))/L_k^d -> -a J (1 - delta)); (3) Corollary 1.3 part (i) by a
+    direct count in one dimension, and part (ii) for both holes and electrons via a self-contained
+    slice induction for the discrete torus edge-isoperimetric inequality; and (4) the abstract
+    bound (plus an added electron counterpart, which the paper does not print and which follows
+    from Corollary 1.3 (ii) and (1.3)) on the expected fractions of holes and electrons outside
+    the n largest clusters <= C n^{-1/d} (for n >= 1) in every ground state with
+    1 <= h <= L^d - 1 holes for J > 16 d (2d - 1) |t|. Also proved in StrongExchangeTJ (not in
+    comparator.json): Section 1 exchange-density limit a = lim_{m->infty} a_{4(m+1)}, Lemmas
+    2.1-2.3 (reflection positivity with holes, chessboard estimate, static exchange bound via
+    Anderson's bound), the Section 1 finite-range complex Hermitian hopping extension, and
+    finite-volume ground-state existence. Not formalized: the threshold comparisons (10.4 for
+    d = 1 from the cited exact value a = ln 2; 23.7 and 39.4 from numerical estimates), the
+    free-fermion and pair-binding remarks, the monotonicity-in-J remark, the upper bound of
+    Corollary 1.2 for all J > 0 without |t| < lambda_L J (Lean states it only for
+    |t| < lambda_L J), the hard-core boson remark, the remark that at most 1/eta clusters have at
+    least eta h holes, the explicit C_d gamma_L n^{-1/d} remark, the convergence of gamma_L and
+    the uniform cluster bound for all large L under lambda J > |t|, the constant 1 for
+    nearest-neighbor complex amplitudes, and the literature discussion.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el]
+  msc2020: [82B10, 82B20, 82B26, 82D40]
+sources:
+- title: "Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25589225"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25589225
+  relationship: formalizes
+  note: >-
+    Preprint, December 24, 2026. The six compared theorems formalize Theorem 1.1, Corollaries 1.2
+    and 1.3, and the abstract outside-n-largest-clusters bound; Lemmas 2.1-2.3, the Section 1
+    exchange-density limit and finite-range complex hopping extension, and finite-volume
+    ground-state existence are proved in the same StrongExchangeTJ library. Theorem numbers are
+    those of version 1 (doi:10.5281/zenodo.25589226).
+- title: "Limits on the Energy of the Antiferromagnetic Ground State"
+  authors: [P. W. Anderson]
+  id: "10.1103/PhysRev.83.1260"
+  type: paper
+  location: https://doi.org/10.1103/PhysRev.83.1260
+  relationship: background
+  note: >-
+    Phys. Rev. 83 (1951), 1260. Proved directly in Lean by a sum-of-squares argument with spin
+    swaps; not assumed.
+- title: "Ordering Energy Levels of Interacting Spin Systems"
+  authors: [Elliott Lieb, Daniel Mattis]
+  id: "10.1063/1.1724276"
+  type: paper
+  location: https://doi.org/10.1063/1.1724276
+  relationship: background
+  note: >-
+    J. Math. Phys. 3 (1962), 749-751. Replaced in Lean by averaging a nearly optimal unit vector
+    over translations and cyclic coordinate shifts; not assumed.
+- title: "Edge-isoperimetric inequalities in the grid"
+  authors: [B. Bollobas, I. Leader]
+  id: "10.1007/BF01275667"
+  type: paper
+  location: https://doi.org/10.1007/BF01275667
+  relationship: background
+  note: >-
+    Combinatorica 11 (1991), 299-314. Replaced in Lean by an elementary slice-induction proof of
+    b(S) >= c_d |S|^{1-1/d} for 4 | L and 0 < |S| <= L^d / 2; not assumed.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density
+  abstract: >-
+    Machine-checked proofs of exact phase separation in the projected t-J model on the
+    d-dimensional periodic cubic lattice (Z/LZ)^d (d >= 1, L > 0 with 4 | L, N = L^d) with
+    Hamiltonian H = -t Pi (sum_{<x,y>,sigma} (c^dag_{x,sigma} c_{y,sigma} +
+    c^dag_{y,sigma} c_{x,sigma})) Pi - J sum_{<x,y>} P_{xy} over undirected nearest-neighbor bonds,
+    spin-1/2 operators S_x^a = (1/2) sum_{sigma,tau} c^dag_{x,sigma} sigma^a_{sigma,tau} c_{x,tau},
+    and singlet projection P_{xy} = (1/4) n_x n_y - S_x . S_y. Six core statements are compared by
+    Comparator: the operator lower bound H >= -a_L J N_e + (lambda_L J - |t|) B with explicit
+    bounds on a_L and lambda_L = (a_L - d/2)/(2d) (Theorem 1.1), finite-volume energy/boundary
+    bounds and the thermodynamic ground-state energy limit E(N_e)/N -> -a J (1 - delta)
+    (Corollary 1.2), 1D and d-dimensional cluster concentration for both holes and electrons
+    (Corollary 1.3), and the abstract outside-n-largest-clusters fraction bound (plus an added
+    electron counterpart). Six additional results (existence of a = lim_{m->infty} a_{4(m+1)},
+    Lemmas 2.1-2.3, the off-diagonal finite-range complex Hermitian hopping extension, and
+    finite-volume ground-state existence) are proved in the same StrongExchangeTJ library. All 12
+    statements are proved from Lean's three standard axioms alone.
+status:
+  scope: >-
+    Six compared core theorems state all main results of version 1 of the paper (Theorem 1.1,
+    Corollaries 1.2 and 1.3, and the abstract outside-n-largest-clusters bound). Six additional
+    results (Section 1 exchange density limit, Lemmas 2.1-2.3, the finite-range complex hopping
+    extension, and finite-volume ground-state existence) are proved in StrongExchangeTJ without
+    being listed in comparator.json. RegistryChallenge.lean has one open proof for each of the 6
+    compared theorems. No other file has open proofs. Not formalized: the threshold comparisons
+    (10.4 for d = 1 from the cited exact value a = ln 2; 23.7 and 39.4 from numerical estimates),
+    the free-fermion and pair-binding remarks, the monotonicity-in-J remark, the upper bound of
+    Corollary 1.2 for all J > 0 (Lean states it only for |t| < lambda_L J), the hard-core boson
+    remark, the remark that at most 1/eta clusters have at least eta h holes, the explicit
+    C_d gamma_L n^{-1/d} remark, the convergence of gamma_L and the uniform cluster bound for all
+    large L under lambda J > |t|, the constant 1 for nearest-neighbor complex amplitudes, and the
+    literature discussion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini]
+    tool_setup: "Written with the help of AI: Claude and Gemini wrote the Lean files."
+fidelity:
+  divergences: >-
+    All six compared core statements and the six additional library-proved statements are proved
+    directly from Lean's three standard axioms with zero external theorem assumptions. Three cited
+    auxiliary arguments are proved directly in Lean: Anderson's bound via a sum-of-squares
+    argument with spin swaps, the trial inequality (2.1) by averaging a nearly optimal unit vector
+    over the translations and cyclic coordinate shifts of Lambda instead of invoking Lieb-Mattis
+    uniqueness, and the discrete torus edge-isoperimetric inequality b(S) >= c_d |S|^{1-1/d} for
+    0 < |S| <= L^d / 2 by elementary slice induction on d instead of invoking Bollobas-Leader. The
+    hard-core spin-1/2 boson remark, the upper bound of Corollary 1.2 for all J > 0 (Lean states
+    it only for |t| < lambda_L J), the remark that at most 1/eta clusters have at least eta h
+    holes, the explicit C_d gamma_L n^{-1/d} constant in the remark after Corollary 1.3, the
+    convergence of gamma_L and the uniform cluster bound for all large L under lambda J > |t|, the
+    constant 1 for nearest-neighbor complex amplitudes, the threshold comparisons (10.4, 23.7,
+    39.4), and the monotonicity-in-J / free-fermion / pair-binding remarks are not formalized.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: StrongExchangeTJ
+  statements:
+  - source: "Theorem 1.1: for d >= 1, L > 0 with 4 | L, t in R, J > 0, and 0 <= N_e <= L^d, operator lower bound (1.2) on the N_e-electron sector and lower bounds (1.3) on a_L and lambda_L."
+    lean: StrongExchangeTJ.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (finite volume): for d >= 1, L > 0 with 4 | L, t in R, J > 0, 0 <= N_e <= L^d, and |t| < lambda_L J, two-sided bounds on E(N_e) + a_L J N_e, and <B> <= gamma_L b_min(N_e) in every ground state."
+    lean: StrongExchangeTJ.corollary_1_2_finite_volume
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (thermodynamic limit): for d >= 1, t in R, J > 0, |t| < lambda J, 0 <= delta <= 1, and sequences with L_k > 0, 4 | L_k, L_k -> infty, 0 <= N_e(k) <= L_k^d, and N_e(k)/L_k^d -> 1 - delta, E(N_e(k))/L_k^d -> -a J (1 - delta)."
+    lean: StrongExchangeTJ.corollary_1_2_thermodynamic_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3 (i): for d = 1, L > 0 with 4 | L, t in R, J > 0, |t| < lambda_L J, and 1 <= h <= L - 1, in every ground state with h holes the expected numbers of hole clusters and of electron clusters are each <= gamma_L."
+    lean: StrongExchangeTJ.corollary_1_3_part_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3 (ii): for d >= 1, L > 0 with 4 | L, t in R, J > 0, |t| < lambda_L J, 1 <= h <= L^d - 1, and 0 < eta <= 1, in every ground state the expected number of holes in clusters smaller than eta h is <= C_d gamma_L eta^{1/d} h, and the expected number of electrons in clusters smaller than eta N_e is <= C_d gamma_L eta^{1/d} N_e, with N_e = L^d - h."
+    lean: StrongExchangeTJ.corollary_1_3_part_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract (and an added electron counterpart, which follows from Corollary 1.3 (ii) and (1.3)): for d >= 1, t in R, J > 0, and J > 16 d (2d - 1) |t|, there is C depending only on d, t, and J such that, for every L > 0 with 4 | L, every ground state with 1 <= h <= L^d - 1 holes, and every n >= 1, the expected fractions of holes and of electrons outside the n largest clusters are <= C n^{-1/d}. The explicit constant C_d gamma_L of the remark is not stated."
+    lean: StrongExchangeTJ.abstract_outside_n_largest_clusters
+    module: RegistryChallenge
+    status: proved
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular EuclideanSpace, Hermitian matrix spectral decomposition,
+  SimpleGraph connected components and metric distance, ZMod, and Filter limsup.
