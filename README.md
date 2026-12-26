@@ -1,31 +1,45 @@
 # Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/MZVVV.PCZDB  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25589226  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25643705  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25589225
 
 ## Abstract
 
 We consider the t-J model on the cubic lattice in any dimension d ≥ 1, with nearest neighbor hops t and exchange J, at large values of J/|t|. This is not the regime of the strongly repulsive Hubbard model, where J/|t| is small. We prove that for J > 16d(2d-1)|t| it separates into two phases, the antiferromagnet without holes and the empty lattice, at every density of holes 0 < δ < 1: the energy per site in the thermodynamic limit is exactly (1-δ) times the energy per site of the Heisenberg antiferromagnet without holes. In the ground states the expected number of bonds between electrons and holes is at most a constant times the smallest possible number, and the expected fraction of the holes outside of the n largest clusters is at most a constant times n^(-1/d), uniformly in the size of the lattice. The proof uses that for fixed positions of the holes the exchange energy is reflection positive.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/main/lean (the 6 core main results are checked with lake comparator and nanoda 0.4.32). All main theorems of the paper and the abstract's bound on the holes outside the n largest clusters (Theorem 1.1, Corollary 1.2 finite-volume and thermodynamic-limit statements, Corollary 1.3 (i) and (ii), and the abstract outside-n-largest-clusters bound with an electron counterpart) are compared in RegistryChallenge.lean and comparator.json (the abstract's condition J > 16d(2d-1)|t| for the energy limit follows with the bound on lambda in section_1_exchange_density, which is proved in the library alongside lemma_2_1_reflection_positivity but not compared), and six additional results (the Section 1 exchange energy density limit, Lemmas 2.1, 2.2, and 2.3, the Section 1 finite-range hopping extension, and a finite-volume ground-state existence witness; all six take d >= 1, L > 0, and 4 | L, and the a_L formula and finite-range bound also take J > 0) are proved in StrongExchangeTJ/Paper/Statements.lean. All twelve statements are proved directly from Lean's three standard axioms alone, with no external theorem assumptions, no custom axioms, and no native_decide (Anderson's bound and the discrete torus edge-isoperimetric inequality are proved from Mathlib; Lieb-Mattis uniqueness is not needed because averaging scalar bond expectations over translations and cyclic coordinate shifts with arbitrarily near-optimal trial vectors yields Eq. (2.1)). Not formalized: the numerical threshold comparisons (10.4 for d = 1 from a = ln 2; 23.7 and 39.4 from numerical estimates), the free-fermion, 1D pair-binding, and monotonicity-in-J remarks, the upper bound of Corollary 1.2 for all J > 0 (Lean states it for |t| < lambda_L J), the hard-core spin-1/2 boson remark, the remark that at most 1/eta clusters have at least eta h holes, the explicit C_d gamma_L n^(-1/d) bound, the convergence of gamma_L and uniform large-L cluster bound under lambda J > |t|, the constant 1 for nearest-neighbor complex amplitudes, and the Section 1 literature and related-work discussion.
+
+Theorem numbers as in version 2 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000239&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_strong-exchange-phase-separation-t-j-model/
+
 ## Contents
 
-- `paper/strong_exchange_t_j_model_v1.pdf`: the paper (v1, 6 pages).
-- `paper/strong_exchange_t_j_model_v1.tex`: its LaTeX source.
+- `paper/strong_exchange_t_j_model_v2.pdf`: the paper (v2, 6 pages).
+- `paper/strong_exchange_t_j_model_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 05:24:14 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981399** (`2026-12-24 05:59:36 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 05:24:14 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981399** (`2026-12-24 05:59:36 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

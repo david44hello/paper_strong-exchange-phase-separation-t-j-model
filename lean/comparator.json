@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "StrongExchangeTJ.theorem_1_1",
+    "StrongExchangeTJ.corollary_1_2_finite_volume",
+    "StrongExchangeTJ.corollary_1_2_thermodynamic_limit",
+    "StrongExchangeTJ.corollary_1_3_part_i",
+    "StrongExchangeTJ.corollary_1_3_part_ii",
+    "StrongExchangeTJ.abstract_outside_n_largest_clusters"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

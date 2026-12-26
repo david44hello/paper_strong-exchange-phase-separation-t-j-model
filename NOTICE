@@ -1,0 +1,5 @@
+Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density
+Copyright (C) Dave Goel 2026–now.
+
+The Lean 4 formalization in `lean/` is licensed under the Apache License, Version 2.0.
+No external Lean libraries beyond Mathlib4 (v4.35.0) are vendored in this repository.
