@@ -1,0 +1,1239 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{provednew}{HTML}{4ADE80}
+\definecolor{provedprior}{HTML}{D1FAE5}
+\definecolor{provedline}{HTML}{15803D}
+\definecolor{excluded}{HTML}{F05252}
+\definecolor{openrange}{HTML}{BCC8D8}
+\definecolor{openline}{HTML}{64748B}
+\definecolor{bluecut}{HTML}{1D4ED8}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Strong Exchange Completely Separates Electrons from Holes in the t-J Model in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\Sb}{\mathbf{S}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[Strong exchange separates electrons from holes in the $t$-$J$ model]{Strong Exchange Completely Separates Electrons from Holes in the $t$-$J$ Model in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82B26, 82D40}
+\keywords{$t$-$J$ model, phase separation, strong exchange, Heisenberg antiferromagnet, reflection positivity, chessboard estimate, doped antiferromagnet, ground state energy, edge-isoperimetric inequality}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25589226}{December 24, 2026, 05:24 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MZVVV.PCZDB}{mathpreprints.org/MZVVV.PCZDB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that strong exchange completely separates electrons from holes in the ground states of the $t$-$J$ model on the cubic lattice, in every dimension $d\ge1$ and at every density. The result is two phases, the antiferromagnet without holes and the empty lattice. If the exchange $J$ and the hopping amplitude $t$ satisfy $J>16d(2d-1)\abs t$, then in the thermodynamic limit the ground state energy per site at hole density $0<\delta<1$ is exactly $(1-\delta)$ times its value without holes. For these $J$ and $t$, in every ground state the expected number of bonds between electrons and holes is at most a constant times its smallest possible value, and the expected fraction of the holes outside of the $n$ largest clusters is at most a constant times $n^{-1/d}$, on every torus whose side is a multiple of $4$, with constants that depend only on $d$ and $J/\abs t$. The proof uses reflection positivity for fixed positions of the holes. The strongly repulsive Hubbard model has small $J/\abs t$ and is not covered.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MZVVV.PCZDB}{mathpreprints.org/MZVVV.PCZDB} and \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 05:24 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25589226}{doi:10.5281/zenodo.25589226} (latest \href{https://doi.org/10.5281/zenodo.25589225}{25589225}) \textperiodcentered{} \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 01:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25643705}{doi:10.5281/zenodo.25643705} (latest \href{https://doi.org/10.5281/zenodo.25589225}{25589225}) \textperiodcentered{} \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/v2}{GitHub v2}
+\item \textbf{2026-12-30, 22:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25811119}{doi:10.5281/zenodo.25811119} \textperiodcentered{} \href{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\scriptsize\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+When holes are put into a quantum antiferromagnet, do they spread over the lattice, or do they gather and leave the rest of the magnet without holes? Emery, Kivelson and Lin \cite{EKL} raised this question for the $t$-$J$ model in 1990, with high-temperature superconductors in mind. They argued that in two dimensions a small density of holes separates from the antiferromagnet for every value of $J/t$, and that above a critical value of the exchange $J$ the phase with the holes contains no electrons. Numerical studies have disagreed about weak and moderate exchange ever since \cite{HM,PL,WS}, and the question is discussed in the reviews \cite{ABKR,FKT}. When the exchange is strong, separation is widely expected \cite{CRT,KEL}, and in 2025 an experiment with Rydberg atoms observed that holes and spins stay apart in a related one-dimensional model with $\abs t\ll J$ \cite{Qiao}. In this regime the question is whether separation can be proved.
+
+We prove complete separation in every dimension. Earlier proofs for $d=2$ are discussed in Section~\ref{sec:related}. If $J$ is larger than an explicit multiple of $\abs t$, then the ground state energy per site is a linear function of the density of the holes on the whole interval between the antiferromagnet without holes and the empty lattice. That is the energy of the two phases side by side, at every density. We also show that electrons and holes separate in space: the boundary between electrons and holes is as short as possible up to a constant factor, and a few large clusters contain nearly all the holes. Figure~\ref{fig:ranges} shows the values of $J/\abs t$ for which complete separation is known, and Figure~\ref{fig:phases} shows the two phases.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\small,every node/.style={inner sep=2pt},
+  declare function={xpos(\ratio)=4.34*ln(\ratio)/ln(10);}]
+\newcommand{\rangebar}[4]{\fill[#4] ({xpos(#2)},#1) rectangle ({xpos(#3)},#1+0.62);}
+\newcommand{\latermark}[3]{\fill ({xpos(#2)},#1+0.62) -- ++(-0.09,0.17) -- ++(0.18,0) -- cycle;
+  \node[right,font=\footnotesize] at ({xpos(#2)+0.09},#1+0.78) {#3};}
+\newcommand{\rowframe}[2]{\draw (0,#1) rectangle ({xpos(2048)},#1+0.62);\node[left] at (-0.1,#1+0.31) {$d=#2$};}
+\newcommand{\rowlabel}[3]{\node[anchor=base] at ({xpos(#2)},#1+0.21) {#3};}
+\newcommand{\ratioaxis}[1]{\draw (0,#1) -- ({xpos(2048)},#1);
+  \foreach \tick in {1,2,4,8,16,32,64,128,256,512,1024,2048} {\draw ({xpos(\tick)},#1) -- ++(0,-0.1) node[below] {$\tick$};}}
+\begin{scope}[yshift=4.5mm]
+\node[right] at (-1.1,7.55) {\textbf{(a) Previously known}};
+\foreach \base in {6.6,5.8,5.0} {\rangebar{\base}{1}{2048}{openrange}}
+\rangebar{6.6}{1}{2.88}{excluded}
+\rangebar{5.8}{1}{3.2}{excluded}
+\rangebar{5.0}{1}{3.42}{excluded}
+\rangebar{5.8}{6.05}{2048}{provedprior}
+\foreach \base/\dimension in {6.6/1,5.8/2,5.0/3} {\rowframe{\base}{\dimension}\rowlabel{\base}{1.70}{\scriptsize not complete}}
+\rowlabel{6.6}{77}{open}
+\rowlabel{5.8}{4.4}{open}
+\rowlabel{5.8}{111}{complete separation for $J\ge6.05\,\abs t$}
+\rowlabel{5.0}{84}{open}
+\ratioaxis{4.8}
+\end{scope}
+\node[right] at (-1.1,4.03) {\textbf{(b) After this paper}};
+\node[left] at ({xpos(2048)},4.03) {\textbf{every dimension} $d\ge1$: complete separation for $J>16d(2d-1)\,\abs t$};
+\foreach \base in {2.8,1.7,0.6} {\rangebar{\base}{1}{2048}{openrange}}
+\rangebar{2.8}{1}{3.21}{excluded}
+\rangebar{1.7}{1}{3.2}{excluded}
+\rangebar{0.6}{1}{3.42}{excluded}
+\rangebar{2.8}{10.4}{2048}{provednew}
+\rangebar{1.7}{6.05}{23.81}{provedprior}
+\rangebar{1.7}{23.81}{2048}{provednew}
+\rangebar{0.6}{240}{2048}{provednew}
+\foreach \base/\dimension in {2.8/1,1.7/2,0.6/3} {\rowframe{\base}{\dimension}\rowlabel{\base}{1.70}{\scriptsize not complete}}
+\rowlabel{2.8}{146}{\textbf{complete separation for} $J>10.4\,\abs t$}
+\rowlabel{1.7}{12}{earlier work}
+\rowlabel{1.7}{221}{\textbf{new proof for} $J>23.81\,\abs t$}
+\latermark{2.8}{5.18}{$5.18$, later work}
+\latermark{1.7}{3.75}{$3.75$, later work}
+\latermark{0.6}{8}{$8$, later work}
+\rowlabel{0.6}{701}{\footnotesize\textbf{complete for} $J>240\,\abs t$}
+\ratioaxis{0.4}
+\node at ({xpos(45.2)},-0.5) {$J/\abs t$};
+\end{tikzpicture}
+\caption{Values of $J/\abs t$ for which the $t$-$J$ model is proved to separate into the antiferromagnet without holes and the empty lattice at every density. (a)~Before the initial version of this paper. Pale green is the result of \cite{JDAI,Qian1,Qian2} for $d=2$. (b)~With this paper (bold green). In every dimension $d$ the separation is complete for $J>16d(2d-1)\abs t$. For $d=1$ the exact energy of the chain improves $16$ to $10.4$, and for $d=2$ a certified energy bound from \cite{Chadha} improves $96$ to $23.81$. Red: the separation is not complete, by a comparison with free electrons or, for $d=1$ in~(b), with bound pairs. Gray: not covered by earlier work or by this paper. The triangles mark the constants of work posted after our initial version \cite{Canli,Qian3}. The scale is logarithmic.}
+\label{fig:ranges}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[right] at (-0.6,4.75) {\textbf{(a) Energy per site}};
+\draw[->] (0,0) -- (13.6,0);
+\node[below] at (6.3,-0.02) {density of holes $\delta$};
+\draw[->] (0,0) -- (0,4.4);
+\draw (0.0,0.5) -- (-0.1,0.5) node[left] {$-aJ$};
+\draw (0.0,3.7) -- (-0.1,3.7) node[left] {$0$};
+\draw (12.6,0) -- (12.6,-0.1) node[below] {$1$};
+\node[below] at (0,-0.05) {$0$};
+\draw[dashed,thick,openline] (0,0.5) .. controls (4.2,0.95) and (9.6,1.55) .. (12.6,3.7);
+\draw[line width=1.6pt,provedline] (0,0.5) -- (12.6,3.7);
+\fill[provedline] (0,0.5) circle (2.6pt) (12.6,3.7) circle (2.6pt);
+\node[right] at (0.35,0.32) {antiferromagnet without holes};
+\node[left] at (12.4,3.95) {empty lattice};
+\node[provedline,rotate=14.25] at (5.6,2.2) {$J\ge J_c(d)\abs t$:\quad exactly $-aJ(1-\delta)$};
+\node[openline] at (10.6,1.45) {$J<J_c(d)\abs t$: strictly below};
+\node[right] at (-0.6,-0.95) {\textbf{(b) Separation in space}};
+\begin{scope}[shift={(0.05,-4.35)}]
+\draw[black!25] (0.00,0.00) -- (0.52,0.00);
+\draw[black!25] (0.00,0.00) -- (0.00,0.52);
+\draw[black!25] (0.52,0.00) -- (1.04,0.00);
+\draw[black!25] (0.52,0.00) -- (0.52,0.52);
+\draw[black!25] (1.04,0.00) -- (1.56,0.00);
+\draw[black!25] (1.04,0.00) -- (1.04,0.52);
+\draw[black!25] (1.56,0.00) -- (2.08,0.00);
+\draw[black!25] (1.56,0.00) -- (1.56,0.52);
+\draw[black!25] (2.08,0.00) -- (2.60,0.00);
+\draw[black!25] (2.08,0.00) -- (2.08,0.52);
+\draw[black!25] (2.60,0.00) -- (3.12,0.00);
+\draw[black!25] (2.60,0.00) -- (2.60,0.52);
+\draw[black!25] (3.12,0.00) -- (3.64,0.00);
+\draw[black!25] (3.12,0.00) -- (3.12,0.52);
+\draw[black!25] (3.64,0.00) -- (4.16,0.00);
+\draw[black!25] (3.64,0.00) -- (3.64,0.52);
+\draw[black!25] (4.16,0.00) -- (4.68,0.00);
+\draw[black!25] (4.16,0.00) -- (4.16,0.52);
+\draw[black!25] (4.68,0.00) -- (5.20,0.00);
+\draw[black!25] (4.68,0.00) -- (4.68,0.52);
+\draw[black!25] (5.20,0.00) -- (5.72,0.00);
+\draw[black!25] (5.20,0.00) -- (5.20,0.52);
+\draw[black!25] (5.72,0.00) -- (6.24,0.00);
+\draw[black!25] (5.72,0.00) -- (5.72,0.52);
+\draw[bluecut,line width=1.7pt] (6.24,0.00) -- (6.76,0.00);
+\draw[black!25] (6.24,0.00) -- (6.24,0.52);
+\draw[black!25] (6.76,0.00) -- (7.28,0.00);
+\draw[bluecut,line width=1.7pt] (6.76,0.00) -- (6.76,0.52);
+\draw[black!25] (7.28,0.00) -- (7.80,0.00);
+\draw[black!25] (7.28,0.00) -- (7.28,0.52);
+\draw[black!25] (7.80,0.00) -- (8.32,0.00);
+\draw[black!25] (7.80,0.00) -- (7.80,0.52);
+\draw[black!25] (8.32,0.00) -- (8.84,0.00);
+\draw[black!25] (8.32,0.00) -- (8.32,0.52);
+\draw[black!25] (8.84,0.00) -- (9.36,0.00);
+\draw[black!25] (8.84,0.00) -- (8.84,0.52);
+\draw[black!25] (9.36,0.00) -- (9.88,0.00);
+\draw[black!25] (9.36,0.00) -- (9.36,0.52);
+\draw[black!25] (9.88,0.00) -- (10.40,0.00);
+\draw[black!25] (9.88,0.00) -- (9.88,0.52);
+\draw[black!25] (10.40,0.00) -- (10.92,0.00);
+\draw[black!25] (10.40,0.00) -- (10.40,0.52);
+\draw[black!25] (10.92,0.00) -- (11.44,0.00);
+\draw[black!25] (10.92,0.00) -- (10.92,0.52);
+\draw[black!25] (11.44,0.00) -- (11.96,0.00);
+\draw[black!25] (11.44,0.00) -- (11.44,0.52);
+\draw[black!25] (11.96,0.00) -- (12.48,0.00);
+\draw[black!25] (11.96,0.00) -- (11.96,0.52);
+\draw[black!25] (12.48,0.00) -- (12.48,0.52);
+\draw[black!25] (0.00,0.52) -- (0.52,0.52);
+\draw[black!25] (0.00,0.52) -- (0.00,1.04);
+\draw[black!25] (0.52,0.52) -- (1.04,0.52);
+\draw[black!25] (0.52,0.52) -- (0.52,1.04);
+\draw[black!25] (1.04,0.52) -- (1.56,0.52);
+\draw[black!25] (1.04,0.52) -- (1.04,1.04);
+\draw[black!25] (1.56,0.52) -- (2.08,0.52);
+\draw[black!25] (1.56,0.52) -- (1.56,1.04);
+\draw[black!25] (2.08,0.52) -- (2.60,0.52);
+\draw[black!25] (2.08,0.52) -- (2.08,1.04);
+\draw[black!25] (2.60,0.52) -- (3.12,0.52);
+\draw[black!25] (2.60,0.52) -- (2.60,1.04);
+\draw[black!25] (3.12,0.52) -- (3.64,0.52);
+\draw[black!25] (3.12,0.52) -- (3.12,1.04);
+\draw[black!25] (3.64,0.52) -- (4.16,0.52);
+\draw[black!25] (3.64,0.52) -- (3.64,1.04);
+\draw[black!25] (4.16,0.52) -- (4.68,0.52);
+\draw[black!25] (4.16,0.52) -- (4.16,1.04);
+\draw[black!25] (4.68,0.52) -- (5.20,0.52);
+\draw[black!25] (4.68,0.52) -- (4.68,1.04);
+\draw[black!25] (5.20,0.52) -- (5.72,0.52);
+\draw[black!25] (5.20,0.52) -- (5.20,1.04);
+\draw[black!25] (5.72,0.52) -- (6.24,0.52);
+\draw[black!25] (5.72,0.52) -- (5.72,1.04);
+\draw[black!25] (6.24,0.52) -- (6.76,0.52);
+\draw[black!25] (6.24,0.52) -- (6.24,1.04);
+\draw[bluecut,line width=1.7pt] (6.76,0.52) -- (7.28,0.52);
+\draw[black!25] (6.76,0.52) -- (6.76,1.04);
+\draw[black!25] (7.28,0.52) -- (7.80,0.52);
+\draw[black!25] (7.28,0.52) -- (7.28,1.04);
+\draw[black!25] (7.80,0.52) -- (8.32,0.52);
+\draw[black!25] (7.80,0.52) -- (7.80,1.04);
+\draw[black!25] (8.32,0.52) -- (8.84,0.52);
+\draw[black!25] (8.32,0.52) -- (8.32,1.04);
+\draw[black!25] (8.84,0.52) -- (9.36,0.52);
+\draw[black!25] (8.84,0.52) -- (8.84,1.04);
+\draw[black!25] (9.36,0.52) -- (9.88,0.52);
+\draw[black!25] (9.36,0.52) -- (9.36,1.04);
+\draw[black!25] (9.88,0.52) -- (10.40,0.52);
+\draw[black!25] (9.88,0.52) -- (9.88,1.04);
+\draw[black!25] (10.40,0.52) -- (10.92,0.52);
+\draw[black!25] (10.40,0.52) -- (10.40,1.04);
+\draw[black!25] (10.92,0.52) -- (11.44,0.52);
+\draw[black!25] (10.92,0.52) -- (10.92,1.04);
+\draw[black!25] (11.44,0.52) -- (11.96,0.52);
+\draw[black!25] (11.44,0.52) -- (11.44,1.04);
+\draw[black!25] (11.96,0.52) -- (12.48,0.52);
+\draw[black!25] (11.96,0.52) -- (11.96,1.04);
+\draw[black!25] (12.48,0.52) -- (12.48,1.04);
+\draw[black!25] (0.00,1.04) -- (0.52,1.04);
+\draw[black!25] (0.00,1.04) -- (0.00,1.56);
+\draw[black!25] (0.52,1.04) -- (1.04,1.04);
+\draw[black!25] (0.52,1.04) -- (0.52,1.56);
+\draw[black!25] (1.04,1.04) -- (1.56,1.04);
+\draw[black!25] (1.04,1.04) -- (1.04,1.56);
+\draw[black!25] (1.56,1.04) -- (2.08,1.04);
+\draw[black!25] (1.56,1.04) -- (1.56,1.56);
+\draw[black!25] (2.08,1.04) -- (2.60,1.04);
+\draw[black!25] (2.08,1.04) -- (2.08,1.56);
+\draw[black!25] (2.60,1.04) -- (3.12,1.04);
+\draw[black!25] (2.60,1.04) -- (2.60,1.56);
+\draw[black!25] (3.12,1.04) -- (3.64,1.04);
+\draw[black!25] (3.12,1.04) -- (3.12,1.56);
+\draw[black!25] (3.64,1.04) -- (4.16,1.04);
+\draw[black!25] (3.64,1.04) -- (3.64,1.56);
+\draw[black!25] (4.16,1.04) -- (4.68,1.04);
+\draw[black!25] (4.16,1.04) -- (4.16,1.56);
+\draw[black!25] (4.68,1.04) -- (5.20,1.04);
+\draw[black!25] (4.68,1.04) -- (4.68,1.56);
+\draw[black!25] (5.20,1.04) -- (5.72,1.04);
+\draw[black!25] (5.20,1.04) -- (5.20,1.56);
+\draw[black!25] (5.72,1.04) -- (6.24,1.04);
+\draw[black!25] (5.72,1.04) -- (5.72,1.56);
+\draw[black!25] (6.24,1.04) -- (6.76,1.04);
+\draw[black!25] (6.24,1.04) -- (6.24,1.56);
+\draw[bluecut,line width=1.7pt] (6.76,1.04) -- (7.28,1.04);
+\draw[bluecut,line width=1.7pt] (6.76,1.04) -- (6.76,1.56);
+\draw[black!25] (7.28,1.04) -- (7.80,1.04);
+\draw[black!25] (7.28,1.04) -- (7.28,1.56);
+\draw[black!25] (7.80,1.04) -- (8.32,1.04);
+\draw[black!25] (7.80,1.04) -- (7.80,1.56);
+\draw[black!25] (8.32,1.04) -- (8.84,1.04);
+\draw[black!25] (8.32,1.04) -- (8.32,1.56);
+\draw[black!25] (8.84,1.04) -- (9.36,1.04);
+\draw[black!25] (8.84,1.04) -- (8.84,1.56);
+\draw[black!25] (9.36,1.04) -- (9.88,1.04);
+\draw[black!25] (9.36,1.04) -- (9.36,1.56);
+\draw[black!25] (9.88,1.04) -- (10.40,1.04);
+\draw[black!25] (9.88,1.04) -- (9.88,1.56);
+\draw[black!25] (10.40,1.04) -- (10.92,1.04);
+\draw[black!25] (10.40,1.04) -- (10.40,1.56);
+\draw[black!25] (10.92,1.04) -- (11.44,1.04);
+\draw[black!25] (10.92,1.04) -- (10.92,1.56);
+\draw[black!25] (11.44,1.04) -- (11.96,1.04);
+\draw[black!25] (11.44,1.04) -- (11.44,1.56);
+\draw[black!25] (11.96,1.04) -- (12.48,1.04);
+\draw[black!25] (11.96,1.04) -- (11.96,1.56);
+\draw[black!25] (12.48,1.04) -- (12.48,1.56);
+\draw[black!25] (0.00,1.56) -- (0.52,1.56);
+\draw[black!25] (0.00,1.56) -- (0.00,2.08);
+\draw[black!25] (0.52,1.56) -- (1.04,1.56);
+\draw[black!25] (0.52,1.56) -- (0.52,2.08);
+\draw[black!25] (1.04,1.56) -- (1.56,1.56);
+\draw[black!25] (1.04,1.56) -- (1.04,2.08);
+\draw[black!25] (1.56,1.56) -- (2.08,1.56);
+\draw[black!25] (1.56,1.56) -- (1.56,2.08);
+\draw[black!25] (2.08,1.56) -- (2.60,1.56);
+\draw[black!25] (2.08,1.56) -- (2.08,2.08);
+\draw[black!25] (2.60,1.56) -- (3.12,1.56);
+\draw[black!25] (2.60,1.56) -- (2.60,2.08);
+\draw[black!25] (3.12,1.56) -- (3.64,1.56);
+\draw[black!25] (3.12,1.56) -- (3.12,2.08);
+\draw[black!25] (3.64,1.56) -- (4.16,1.56);
+\draw[black!25] (3.64,1.56) -- (3.64,2.08);
+\draw[black!25] (4.16,1.56) -- (4.68,1.56);
+\draw[black!25] (4.16,1.56) -- (4.16,2.08);
+\draw[black!25] (4.68,1.56) -- (5.20,1.56);
+\draw[black!25] (4.68,1.56) -- (4.68,2.08);
+\draw[black!25] (5.20,1.56) -- (5.72,1.56);
+\draw[black!25] (5.20,1.56) -- (5.20,2.08);
+\draw[black!25] (5.72,1.56) -- (6.24,1.56);
+\draw[black!25] (5.72,1.56) -- (5.72,2.08);
+\draw[bluecut,line width=1.7pt] (6.24,1.56) -- (6.76,1.56);
+\draw[black!25] (6.24,1.56) -- (6.24,2.08);
+\draw[black!25] (6.76,1.56) -- (7.28,1.56);
+\draw[black!25] (6.76,1.56) -- (6.76,2.08);
+\draw[black!25] (7.28,1.56) -- (7.80,1.56);
+\draw[black!25] (7.28,1.56) -- (7.28,2.08);
+\draw[black!25] (7.80,1.56) -- (8.32,1.56);
+\draw[black!25] (7.80,1.56) -- (7.80,2.08);
+\draw[black!25] (8.32,1.56) -- (8.84,1.56);
+\draw[black!25] (8.32,1.56) -- (8.32,2.08);
+\draw[black!25] (8.84,1.56) -- (9.36,1.56);
+\draw[black!25] (8.84,1.56) -- (8.84,2.08);
+\draw[black!25] (9.36,1.56) -- (9.88,1.56);
+\draw[black!25] (9.36,1.56) -- (9.36,2.08);
+\draw[black!25] (9.88,1.56) -- (10.40,1.56);
+\draw[black!25] (9.88,1.56) -- (9.88,2.08);
+\draw[black!25] (10.40,1.56) -- (10.92,1.56);
+\draw[black!25] (10.40,1.56) -- (10.40,2.08);
+\draw[black!25] (10.92,1.56) -- (11.44,1.56);
+\draw[black!25] (10.92,1.56) -- (10.92,2.08);
+\draw[black!25] (11.44,1.56) -- (11.96,1.56);
+\draw[black!25] (11.44,1.56) -- (11.44,2.08);
+\draw[black!25] (11.96,1.56) -- (12.48,1.56);
+\draw[black!25] (11.96,1.56) -- (11.96,2.08);
+\draw[black!25] (12.48,1.56) -- (12.48,2.08);
+\draw[black!25] (0.00,2.08) -- (0.52,2.08);
+\draw[black!25] (0.00,2.08) -- (0.00,2.60);
+\draw[black!25] (0.52,2.08) -- (1.04,2.08);
+\draw[black!25] (0.52,2.08) -- (0.52,2.60);
+\draw[black!25] (1.04,2.08) -- (1.56,2.08);
+\draw[black!25] (1.04,2.08) -- (1.04,2.60);
+\draw[black!25] (1.56,2.08) -- (2.08,2.08);
+\draw[black!25] (1.56,2.08) -- (1.56,2.60);
+\draw[black!25] (2.08,2.08) -- (2.60,2.08);
+\draw[black!25] (2.08,2.08) -- (2.08,2.60);
+\draw[black!25] (2.60,2.08) -- (3.12,2.08);
+\draw[black!25] (2.60,2.08) -- (2.60,2.60);
+\draw[black!25] (3.12,2.08) -- (3.64,2.08);
+\draw[black!25] (3.12,2.08) -- (3.12,2.60);
+\draw[black!25] (3.64,2.08) -- (4.16,2.08);
+\draw[black!25] (3.64,2.08) -- (3.64,2.60);
+\draw[black!25] (4.16,2.08) -- (4.68,2.08);
+\draw[black!25] (4.16,2.08) -- (4.16,2.60);
+\draw[black!25] (4.68,2.08) -- (5.20,2.08);
+\draw[black!25] (4.68,2.08) -- (4.68,2.60);
+\draw[black!25] (5.20,2.08) -- (5.72,2.08);
+\draw[black!25] (5.20,2.08) -- (5.20,2.60);
+\draw[black!25] (5.72,2.08) -- (6.24,2.08);
+\draw[black!25] (5.72,2.08) -- (5.72,2.60);
+\draw[bluecut,line width=1.7pt] (6.24,2.08) -- (6.76,2.08);
+\draw[bluecut,line width=1.7pt] (6.24,2.08) -- (6.24,2.60);
+\draw[black!25] (6.76,2.08) -- (7.28,2.08);
+\draw[black!25] (6.76,2.08) -- (6.76,2.60);
+\draw[black!25] (7.28,2.08) -- (7.80,2.08);
+\draw[black!25] (7.28,2.08) -- (7.28,2.60);
+\draw[black!25] (7.80,2.08) -- (8.32,2.08);
+\draw[black!25] (7.80,2.08) -- (7.80,2.60);
+\draw[black!25] (8.32,2.08) -- (8.84,2.08);
+\draw[black!25] (8.32,2.08) -- (8.32,2.60);
+\draw[black!25] (8.84,2.08) -- (9.36,2.08);
+\draw[black!25] (8.84,2.08) -- (8.84,2.60);
+\draw[black!25] (9.36,2.08) -- (9.88,2.08);
+\draw[black!25] (9.36,2.08) -- (9.36,2.60);
+\draw[black!25] (9.88,2.08) -- (10.40,2.08);
+\draw[black!25] (9.88,2.08) -- (9.88,2.60);
+\draw[black!25] (10.40,2.08) -- (10.92,2.08);
+\draw[black!25] (10.40,2.08) -- (10.40,2.60);
+\draw[black!25] (10.92,2.08) -- (11.44,2.08);
+\draw[black!25] (10.92,2.08) -- (10.92,2.60);
+\draw[black!25] (11.44,2.08) -- (11.96,2.08);
+\draw[black!25] (11.44,2.08) -- (11.44,2.60);
+\draw[black!25] (11.96,2.08) -- (12.48,2.08);
+\draw[black!25] (11.96,2.08) -- (11.96,2.60);
+\draw[black!25] (12.48,2.08) -- (12.48,2.60);
+\draw[black!25] (0.00,2.60) -- (0.52,2.60);
+\draw[black!25] (0.52,2.60) -- (1.04,2.60);
+\draw[black!25] (1.04,2.60) -- (1.56,2.60);
+\draw[black!25] (1.56,2.60) -- (2.08,2.60);
+\draw[black!25] (2.08,2.60) -- (2.60,2.60);
+\draw[black!25] (2.60,2.60) -- (3.12,2.60);
+\draw[black!25] (3.12,2.60) -- (3.64,2.60);
+\draw[black!25] (3.64,2.60) -- (4.16,2.60);
+\draw[black!25] (4.16,2.60) -- (4.68,2.60);
+\draw[black!25] (4.68,2.60) -- (5.20,2.60);
+\draw[black!25] (5.20,2.60) -- (5.72,2.60);
+\draw[bluecut,line width=1.7pt] (5.72,2.60) -- (6.24,2.60);
+\draw[black!25] (6.24,2.60) -- (6.76,2.60);
+\draw[black!25] (6.76,2.60) -- (7.28,2.60);
+\draw[black!25] (7.28,2.60) -- (7.80,2.60);
+\draw[black!25] (7.80,2.60) -- (8.32,2.60);
+\draw[black!25] (8.32,2.60) -- (8.84,2.60);
+\draw[black!25] (8.84,2.60) -- (9.36,2.60);
+\draw[black!25] (9.36,2.60) -- (9.88,2.60);
+\draw[black!25] (9.88,2.60) -- (10.40,2.60);
+\draw[black!25] (10.40,2.60) -- (10.92,2.60);
+\draw[black!25] (10.92,2.60) -- (11.44,2.60);
+\draw[black!25] (11.44,2.60) -- (11.96,2.60);
+\draw[black!25] (11.96,2.60) -- (12.48,2.60);
+\fill[white] (0.00,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,-0.17) -- (0.00,0.19);
+\fill[white] (0.52,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,0.17) -- (0.52,-0.19);
+\fill[white] (1.04,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,-0.17) -- (1.04,0.19);
+\fill[white] (1.56,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,0.17) -- (1.56,-0.19);
+\fill[white] (2.08,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,-0.17) -- (2.08,0.19);
+\fill[white] (2.60,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,0.17) -- (2.60,-0.19);
+\fill[white] (3.12,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,-0.17) -- (3.12,0.19);
+\fill[white] (3.64,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,0.17) -- (3.64,-0.19);
+\fill[white] (4.16,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,-0.17) -- (4.16,0.19);
+\fill[white] (4.68,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,0.17) -- (4.68,-0.19);
+\fill[white] (5.20,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,-0.17) -- (5.20,0.19);
+\fill[white] (5.72,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,0.17) -- (5.72,-0.19);
+\fill[white] (6.24,0.00) circle (0.13);
+\draw[-stealth,thick,provedline] (6.24,-0.17) -- (6.24,0.19);
+\draw[fill=white] (6.76,0.00) circle (0.095);
+\draw[fill=white] (7.28,0.00) circle (0.095);
+\draw[fill=white] (7.80,0.00) circle (0.095);
+\draw[fill=white] (8.32,0.00) circle (0.095);
+\draw[fill=white] (8.84,0.00) circle (0.095);
+\draw[fill=white] (9.36,0.00) circle (0.095);
+\draw[fill=white] (9.88,0.00) circle (0.095);
+\draw[fill=white] (10.40,0.00) circle (0.095);
+\draw[fill=white] (10.92,0.00) circle (0.095);
+\draw[fill=white] (11.44,0.00) circle (0.095);
+\draw[fill=white] (11.96,0.00) circle (0.095);
+\draw[fill=white] (12.48,0.00) circle (0.095);
+\fill[white] (0.00,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,0.69) -- (0.00,0.33);
+\fill[white] (0.52,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,0.35) -- (0.52,0.71);
+\fill[white] (1.04,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,0.69) -- (1.04,0.33);
+\fill[white] (1.56,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,0.35) -- (1.56,0.71);
+\fill[white] (2.08,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,0.69) -- (2.08,0.33);
+\fill[white] (2.60,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,0.35) -- (2.60,0.71);
+\fill[white] (3.12,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,0.69) -- (3.12,0.33);
+\fill[white] (3.64,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,0.35) -- (3.64,0.71);
+\fill[white] (4.16,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,0.69) -- (4.16,0.33);
+\fill[white] (4.68,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,0.35) -- (4.68,0.71);
+\fill[white] (5.20,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,0.69) -- (5.20,0.33);
+\fill[white] (5.72,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,0.35) -- (5.72,0.71);
+\fill[white] (6.24,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (6.24,0.69) -- (6.24,0.33);
+\fill[white] (6.76,0.52) circle (0.13);
+\draw[-stealth,thick,provedline] (6.76,0.35) -- (6.76,0.71);
+\draw[fill=white] (7.28,0.52) circle (0.095);
+\draw[fill=white] (7.80,0.52) circle (0.095);
+\draw[fill=white] (8.32,0.52) circle (0.095);
+\draw[fill=white] (8.84,0.52) circle (0.095);
+\draw[fill=white] (9.36,0.52) circle (0.095);
+\draw[fill=white] (9.88,0.52) circle (0.095);
+\draw[fill=white] (10.40,0.52) circle (0.095);
+\draw[fill=white] (10.92,0.52) circle (0.095);
+\draw[fill=white] (11.44,0.52) circle (0.095);
+\draw[fill=white] (11.96,0.52) circle (0.095);
+\draw[fill=white] (12.48,0.52) circle (0.095);
+\fill[white] (0.00,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,0.87) -- (0.00,1.23);
+\fill[white] (0.52,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,1.21) -- (0.52,0.85);
+\fill[white] (1.04,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,0.87) -- (1.04,1.23);
+\fill[white] (1.56,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,1.21) -- (1.56,0.85);
+\fill[white] (2.08,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,0.87) -- (2.08,1.23);
+\fill[white] (2.60,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,1.21) -- (2.60,0.85);
+\fill[white] (3.12,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,0.87) -- (3.12,1.23);
+\fill[white] (3.64,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,1.21) -- (3.64,0.85);
+\fill[white] (4.16,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,0.87) -- (4.16,1.23);
+\fill[white] (4.68,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,1.21) -- (4.68,0.85);
+\fill[white] (5.20,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,0.87) -- (5.20,1.23);
+\fill[white] (5.72,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,1.21) -- (5.72,0.85);
+\fill[white] (6.24,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (6.24,0.87) -- (6.24,1.23);
+\fill[white] (6.76,1.04) circle (0.13);
+\draw[-stealth,thick,provedline] (6.76,1.21) -- (6.76,0.85);
+\draw[fill=white] (7.28,1.04) circle (0.095);
+\draw[fill=white] (7.80,1.04) circle (0.095);
+\draw[fill=white] (8.32,1.04) circle (0.095);
+\draw[fill=white] (8.84,1.04) circle (0.095);
+\draw[fill=white] (9.36,1.04) circle (0.095);
+\draw[fill=white] (9.88,1.04) circle (0.095);
+\draw[fill=white] (10.40,1.04) circle (0.095);
+\draw[fill=white] (10.92,1.04) circle (0.095);
+\draw[fill=white] (11.44,1.04) circle (0.095);
+\draw[fill=white] (11.96,1.04) circle (0.095);
+\draw[fill=white] (12.48,1.04) circle (0.095);
+\fill[white] (0.00,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,1.73) -- (0.00,1.37);
+\fill[white] (0.52,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,1.39) -- (0.52,1.75);
+\fill[white] (1.04,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,1.73) -- (1.04,1.37);
+\fill[white] (1.56,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,1.39) -- (1.56,1.75);
+\fill[white] (2.08,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,1.73) -- (2.08,1.37);
+\fill[white] (2.60,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,1.39) -- (2.60,1.75);
+\fill[white] (3.12,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,1.73) -- (3.12,1.37);
+\fill[white] (3.64,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,1.39) -- (3.64,1.75);
+\fill[white] (4.16,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,1.73) -- (4.16,1.37);
+\fill[white] (4.68,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,1.39) -- (4.68,1.75);
+\fill[white] (5.20,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,1.73) -- (5.20,1.37);
+\fill[white] (5.72,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,1.39) -- (5.72,1.75);
+\fill[white] (6.24,1.56) circle (0.13);
+\draw[-stealth,thick,provedline] (6.24,1.73) -- (6.24,1.37);
+\draw[fill=white] (6.76,1.56) circle (0.095);
+\draw[fill=white] (7.28,1.56) circle (0.095);
+\draw[fill=white] (7.80,1.56) circle (0.095);
+\draw[fill=white] (8.32,1.56) circle (0.095);
+\draw[fill=white] (8.84,1.56) circle (0.095);
+\draw[fill=white] (9.36,1.56) circle (0.095);
+\draw[fill=white] (9.88,1.56) circle (0.095);
+\draw[fill=white] (10.40,1.56) circle (0.095);
+\draw[fill=white] (10.92,1.56) circle (0.095);
+\draw[fill=white] (11.44,1.56) circle (0.095);
+\draw[fill=white] (11.96,1.56) circle (0.095);
+\draw[fill=white] (12.48,1.56) circle (0.095);
+\fill[white] (0.00,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,1.91) -- (0.00,2.27);
+\fill[white] (0.52,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,2.25) -- (0.52,1.89);
+\fill[white] (1.04,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,1.91) -- (1.04,2.27);
+\fill[white] (1.56,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,2.25) -- (1.56,1.89);
+\fill[white] (2.08,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,1.91) -- (2.08,2.27);
+\fill[white] (2.60,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,2.25) -- (2.60,1.89);
+\fill[white] (3.12,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,1.91) -- (3.12,2.27);
+\fill[white] (3.64,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,2.25) -- (3.64,1.89);
+\fill[white] (4.16,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,1.91) -- (4.16,2.27);
+\fill[white] (4.68,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,2.25) -- (4.68,1.89);
+\fill[white] (5.20,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,1.91) -- (5.20,2.27);
+\fill[white] (5.72,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,2.25) -- (5.72,1.89);
+\fill[white] (6.24,2.08) circle (0.13);
+\draw[-stealth,thick,provedline] (6.24,1.91) -- (6.24,2.27);
+\draw[fill=white] (6.76,2.08) circle (0.095);
+\draw[fill=white] (7.28,2.08) circle (0.095);
+\draw[fill=white] (7.80,2.08) circle (0.095);
+\draw[fill=white] (8.32,2.08) circle (0.095);
+\draw[fill=white] (8.84,2.08) circle (0.095);
+\draw[fill=white] (9.36,2.08) circle (0.095);
+\draw[fill=white] (9.88,2.08) circle (0.095);
+\draw[fill=white] (10.40,2.08) circle (0.095);
+\draw[fill=white] (10.92,2.08) circle (0.095);
+\draw[fill=white] (11.44,2.08) circle (0.095);
+\draw[fill=white] (11.96,2.08) circle (0.095);
+\draw[fill=white] (12.48,2.08) circle (0.095);
+\fill[white] (0.00,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (0.00,2.77) -- (0.00,2.41);
+\fill[white] (0.52,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (0.52,2.43) -- (0.52,2.79);
+\fill[white] (1.04,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (1.04,2.77) -- (1.04,2.41);
+\fill[white] (1.56,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (1.56,2.43) -- (1.56,2.79);
+\fill[white] (2.08,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (2.08,2.77) -- (2.08,2.41);
+\fill[white] (2.60,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (2.60,2.43) -- (2.60,2.79);
+\fill[white] (3.12,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (3.12,2.77) -- (3.12,2.41);
+\fill[white] (3.64,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (3.64,2.43) -- (3.64,2.79);
+\fill[white] (4.16,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (4.16,2.77) -- (4.16,2.41);
+\fill[white] (4.68,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (4.68,2.43) -- (4.68,2.79);
+\fill[white] (5.20,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (5.20,2.77) -- (5.20,2.41);
+\fill[white] (5.72,2.60) circle (0.13);
+\draw[-stealth,thick,provedline] (5.72,2.43) -- (5.72,2.79);
+\draw[fill=white] (6.24,2.60) circle (0.095);
+\draw[fill=white] (6.76,2.60) circle (0.095);
+\draw[fill=white] (7.28,2.60) circle (0.095);
+\draw[fill=white] (7.80,2.60) circle (0.095);
+\draw[fill=white] (8.32,2.60) circle (0.095);
+\draw[fill=white] (8.84,2.60) circle (0.095);
+\draw[fill=white] (9.36,2.60) circle (0.095);
+\draw[fill=white] (9.88,2.60) circle (0.095);
+\draw[fill=white] (10.40,2.60) circle (0.095);
+\draw[fill=white] (10.92,2.60) circle (0.095);
+\draw[fill=white] (11.44,2.60) circle (0.095);
+\draw[fill=white] (11.96,2.60) circle (0.095);
+\draw[fill=white] (12.48,2.60) circle (0.095);
+\end{scope}
+\end{tikzpicture}
+\caption{Complete separation. (a)~For $J\ge J_c(d)\abs t$ the energy per site in the limit $L\to\infty$ is the straight line between the two phases, and for smaller $J$ it is strictly below the line at every density $0<\delta<1$ (Proposition~\ref{prop:threshold}, the dashed curve is schematic). Theorem~\ref{thm:main} shows that $J_c(d)\le16d(2d-1)$. (b)~A part of a configuration with two phases for $d=2$. Arrows are electrons and circles are holes. The bonds between electrons and holes are drawn as thick blue edges, and on the torus the boundary closes outside of the drawing. In the ground states the expected number of these bonds is at most a constant times the smallest possible number (Corollary~\ref{cor:energy}).}
+\label{fig:phases}
+\end{figure}
+
+
+The reason is simple. Neighboring electrons gain exchange energy, whereas an electron next to a hole loses part of it. On the other hand, an electron hops only if it has a hole as a neighbor. Both the exchange loss and the hopping gain therefore occur at the same place, on the bonds between electrons and holes, and for large $J/\abs t$ the loss dominates. The main step of the proof is a lower bound for the loss on each bond, and we obtain it from reflection positivity.
+
+Section~\ref{sec:proofs} gives the main proofs, starting with an outline of the argument. In Section~\ref{sec:discussion} we discuss what determines the threshold for complete separation and state open problems, while Appendix~\ref{app:threshold} collects the proofs concerning the threshold.
+
+\subsection{The model and the results}\label{sec:results}
+Let $d\ge1$, let $L$ be a multiple of $4$, let $\Lambda=(\Z/L\Z)^d$, $N=L^d$, $J>0$ and $t\in\mathbb R$. On the space of electrons on $\Lambda$ without doubly occupied sites we consider
+\begin{equation}\label{eq:H}
+ H=-t\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)-J\sum_{\langle x,y\rangle}P_{xy},\qquad P_{xy}=\tfrac14n_xn_y-\Sb_x\cdot\Sb_y ,
+\end{equation}
+where the hops to occupied sites are excluded. So $P_{xy}$ is the projection onto the singlet of the spins at $x$ and $y$, and it is zero if one of the two sites is empty. Let $E(N_e)$ be the lowest energy with $N_e$ electrons, and let
+\[
+ a_L=\frac{-E(N)}{JN},\qquad a=\lim_{L\to\infty}a_L .
+\]
+The limit exists by a comparison with large boxes, because $0\le P_{xy}\le1$. So $-aJ$ is the energy per site of the Heisenberg Hamiltonian $-J\sum P_{xy}$, which contains the constant $-\frac J4$ for every bond.
+
+We measure the boundary between electrons and holes by bonds. For a set $S\subset\Lambda$ let $b(S)$ be the number of the bonds with exactly one end in $S$, and let $\mathsf B$ be the operator with the value $b(S)$ if $S$ is the set of the occupied sites. This is the number of the bonds between electrons and holes. Let $b_{\min}(n)$ be the smallest value of $b(S)$ for sets $S$ with $n$ elements.
+
+Our first result bounds the Hamiltonian from below by a bulk term and a boundary term. The bulk term is the energy that $N_e$ electrons have in the antiferromagnet without holes, and the boundary term is a multiple of $\mathsf B$.
+
+\begin{theorem}\label{thm:main}
+Let $\lambda_L=\frac1{2d}\big(a_L-\frac d2\big)$. Then for $N_e$ electrons
+\begin{equation}\label{eq:main}
+ H\ \ge\ -a_LJN_e+(\lambda_LJ-\abs t)\,\mathsf B ,
+\end{equation}
+and
+\begin{equation}\label{eq:gap}
+ a_L\ge\frac d2+\frac1{8(2d-1)},\qquad\lambda_L\ge\frac1{16d(2d-1)} .
+\end{equation}
+\end{theorem}
+
+In words, every bond between an electron and a hole costs at least the exchange energy $\lambda_LJ$, and the hops gain at most $\abs t$ on it. If $\lambda_LJ>\abs t$, then a long boundary does not pay. The number $\frac d2$ is the value of $a_L$ in the classical N\'eel state, where neighboring spins are antiparallel. Therefore $\lambda_L>0$ says that the quantum antiferromagnet gains more than the classical one.
+
+Let $\lambda=\lim_{L\to\infty}\lambda_L=\frac1{2d}(a-\frac d2)$. If the electrons are placed on a set $S$ with $b(S)=b_{\min}(N_e)$, we get an upper bound for the energy. This gives the following result.
+
+\begin{corollary}\label{cor:energy}
+Let $\lambda_LJ>\abs t$, for example $J>16d(2d-1)\abs t$. Then
+\[
+ (\lambda_LJ-\abs t)\,b_{\min}(N_e)\ \le\ E(N_e)+a_LJN_e\ \le\ \frac{a_L}{2d}\,J\,b_{\min}(N_e),
+\]
+and in every ground state $\langle\mathsf B\rangle\le\gamma_L\,b_{\min}(N_e)$ with $\gamma_L=\frac{a_L}{2d}\,\frac J{\lambda_LJ-\abs t}$. In particular, if $\lambda J>\abs t$, $L\to\infty$ and $N_e/N\to1-\delta$ with $0\le\delta\le1$, then
+\[
+ \frac{E(N_e)}N\ \longrightarrow\ -aJ(1-\delta) .
+\]
+\end{corollary}
+
+The number $b_{\min}(N_e)$ is at most a constant times $N^{1-1/d}$, so the boundary does not contribute to the energy per site in the limit. This is why the energy per site becomes exactly linear in the density, for every fixed $J$ and $t$ in this range. The two phases are the antiferromagnet without holes and the empty lattice. The bound for $\mathsf B$ shows that this is a separation in space. Many small clusters of holes have a large combined boundary, so this bound limits their share. The next result makes this quantitative.
+
+\begin{corollary}\label{cor:cluster}
+Let $\lambda_LJ>\abs t$, and consider a ground state with $h$ holes, $1\le h\le N-1$. A cluster is a connected component of the set of the holes.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item If $d=1$, then the mean number of the clusters is at most $\gamma_L$.
+\item Let $0<\eta\le1$. The mean number of the holes that lie in clusters with less than $\eta h$ holes is at most $C_d\,\gamma_L\,\eta^{1/d}\,h$, where $C_d$ depends only on $d$.
+\end{enumerate}
+The same holds for the electrons in place of the holes.
+\end{corollary}
+
+In every configuration there are at most $\eta^{-1}$ clusters with at least $\eta h$ holes. For $\eta=1/n$, every cluster outside of the $n$ largest clusters has fewer than $h/n$ holes. So the expected fraction of the holes outside of the $n$ largest clusters is at most $C_d\gamma_Ln^{-1/d}$. If $\lambda J>\abs t$, then the numbers $\gamma_L$ converge as $L\to\infty$. So this bound is uniform in $L$ for all large $L$, and for all $L$ if $J>16d(2d-1)\abs t$. We do not show that there is only one large cluster.
+
+\subsection{Where the complete separation begins}\label{sec:threshold}
+The constants in these results are not optimal. We say that the separation is \emph{complete} at $J$ if $E(N_e)/N\to-aJ(1-\delta)$ for all $0\le\delta\le1$, as in Corollary~\ref{cor:energy}. For $t=0$ this holds for all $J>0$, and we now assume $t\ne0$. In the limit the energy per site is a convex function of the density that never lies above the straight line between its end points. Therefore it either touches the line everywhere or lies strictly below it at every interior density. This gives one threshold in each dimension, and it is the same for the energy and for the separation in space.
+
+\begin{proposition}\label{prop:threshold}
+Let $d\ge1$ and $t\ne0$. There is a number $J_c(d)$ with
+\begin{equation}\label{eq:Jc}
+ \frac{8d}{2d+1}\ \le\ \frac{2d}a\ \le\ J_c(d)\ \le\ \frac1\lambda\ \le\ 16d(2d-1)
+\end{equation}
+and the following properties. Let $L\to\infty$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item If $J\ge J_c(d)\abs t$, then $E(N_e)/N\to-aJ(1-\delta)$ whenever $N_e/N\to1-\delta$ with $0\le\delta\le1$.
+\item If $0<J<J_c(d)\abs t$ and $N_e/N\to1-\delta$ with $0<\delta<1$, then the limit of $E(N_e)/N$ exists and is strictly below $-aJ(1-\delta)$.
+\item If $J>J_c(d)\abs t$, then $\langle\mathsf B\rangle/N\to0$, uniformly in $N_e$ and in the ground state. In particular, if $\ell$ is fixed, $L$ is a multiple of $\ell$, and $\Lambda$ is divided into cubes of side $\ell$, then the expected fraction of the cubes that contain both electrons and holes tends to zero.
+\item If $0<J<J_c(d)\abs t$ and $N_e/N\to1-\delta$ with $0<\delta<1$, then $\langle\mathsf B\rangle/N$ is bounded from below by a positive number for all large $L$, uniformly in the ground state.
+\end{enumerate}
+\end{proposition}
+
+Hence $J_c(d)$ is the threshold for complete separation, both in energy and in space. Below $J_c(d)\abs t$ other forms of phase separation are not excluded, and between $J_c(d)\abs t$ and $\abs t/\lambda$ we prove only $\langle\mathsf B\rangle=o(N)$, without a rate; at $J=J_c(d)\abs t$ itself we prove nothing about spatial separation. For $J>8\abs t$ the statement on cubes appears in \cite{Qian1} for $d=2$ and in \cite{Canli}, and by (iii) it holds all the way down to the threshold. We prove Proposition~\ref{prop:threshold} in Appendix~\ref{app:threshold}.
+
+Table~\ref{tab:constants} contains what is known about $J_c(d)$, and Appendix~\ref{app:values} explains the values. For $d=2$ the transition to complete phase separation was found numerically at $J\approx3.4367\,\abs t$ \cite{HM95}, and $s$-wave pairs of electrons evaporate from the region with a high density of electrons when $J$ decreases below this value \cite{HM}. For $d=1$ phase separation was found numerically to begin at values of $J/t$ between $2.5$ and $3.5$, depending on the density \cite{Ogata}.
+
+\begin{table}[ht]
+\caption{Bounds for the threshold $J_c(d)$ of Proposition~\ref{prop:threshold}. The values with a star use numerical results and are not rigorous. Upper bounds are rounded up, and lower bounds are rounded down.}\label{tab:constants}
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & & $d=1$ & $d=2$ & $d=3$\\
+\midrule
+Upper bounds & earlier work & & $6.05$ \cite{Qian2} & \\
+ & this paper, $16d(2d-1)$ & $16$ & $96$ & $240$\\
+ & this paper, $1/\lambda=2d/(a-\frac d2)$ & $10.4$ & $23.81$ & $39.4^*$\\
+ & later work & $5.18$ \cite{Canli} & $3.75$ \cite{Qian3} & $8$ \cite{Canli}\\
+\midrule
+Lower bounds & $8d/(2d+1)$ & $2.66$ & $3.2$ \cite{Canli} & $3.42$\\
+ & free electrons, $2d/a$ & $2.88$ & $3.42^*$ \cite{Qian1} & $3.63^*$\\
+ & pairs of electrons & $3.21$ & $3.43^*$ \cite{HM95} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related work}\label{sec:related}
+Kivelson, Emery and Lin \cite{KEL} studied the limit $J\gg t$ in two dimensions, also with a repulsion between neighbors, and concluded that the system always separates into a phase with many holes and a phase without holes. For the $t$-$J$ model without this repulsion, our results prove separation at fixed large $J/\abs t$ in every dimension, with the empty lattice as the hole-rich phase.
+
+For small $J/\abs t$, the case that belongs to the Hubbard model at strong repulsion, our proof does not say anything. There the hole-rich phase is different, since it contains many electrons. For fixed, sufficiently small $J/\abs t$ our companion papers \cite{IV,V} prove in three and two dimensions, respectively, that the energy per site is exactly affine on an interval that starts at zero doping. For light doping, in a joint limit with $J/\abs t\to0$, the leading order of the doping energy was found in \cite{II,III}, also for the Hubbard model.
+
+For the Falicov--Kimball model there are rigorous results on the segregation of the two kinds of particles \cite{FLU}. For classical spin systems with annealed dilution, aggregation was studied with chessboard estimates in \cite{CKS}. Lemma~\ref{lem:static} shows that empty sites attract each other in the quantum antiferromagnet at zero temperature.
+
+After the posting of the initial version, we learned that Qian \cite{Qian1,Qian2} and JD AI Research Labs \cite{JDAI}, whose argument builds on \cite{Qian1}, had proved complete separation on the square lattice. Our proof was found independently, and this paper is broader in scope, since it treats every dimension and also shows that a few clusters contain nearly all holes. Specifically, for $d=2$ Qian proves complete separation for $J\ge8\abs t$ and later sharpens the bound to $J\ge6.05\abs t$, while JD AI Research Labs prove it for $J/\abs t\ge4000/627\approx6.38$; all these constants are better than ours. They also bound the length of the boundary between electrons and holes, JD AI Research Labs with an exponentially small probability for long boundaries, and Qian deduces that a window of fixed size is completely filled or completely empty with probability tending to one. Theorem~\ref{thm:main} holds for every $d\ge1$, and these papers do not state a bound for the holes outside of the largest clusters.
+
+Subsequent to this paper, better constants were found. Our initial version already proves complete separation in every dimension, and its bound for the fraction of the holes and of the electrons outside of the $n$ largest clusters is not stated in the later papers. Specifically, in a paper mainly on the $t$-$J_z$ model, Canli \cite{Canli} proves complete separation for the $t$-$J$ model in every dimension for $J\ge8\abs t$, with a sharper constant for $d=1$ (Table~\ref{tab:constants}), as well as a boundary bound above these values. For $d=2$ Chen \cite{Chen} proves complete separation for $J\ge3.82\abs t$ and Qian \cite{Qian3}, building on this, for $J\ge3.75\abs t$ with the help of a computer.
+
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Idea of the proof}\label{sec:idea}
+We first fix the positions of the electrons, a set $S$ of sites. Then only the exchange acts, and we ask for the largest eigenvalue $A(S)$ of $\sum P_{xy}$ for the spins on $S$. If all sites are occupied, it is $a_LN$. The central estimate says that every bond between $S$ and its complement lowers $A(S)$ by at least $\lambda_L$,
+\[
+ A(S)\ \le\ a_L\abs S-\lambda_L\,b(S)\qquad\text{(Lemma~\ref{lem:static})}.
+\]
+
+To prove it, we cut the torus into two halves and compare $S$ with the two sets that we get if one half of $S$ is replaced by the mirror image of the other half (Figure~\ref{fig:reflection}). For the lattice without holes the exchange is reflection positive \cite{DLS,KLS}, because a time reversal on one half flips the spins there and gives the antiferromagnetic coupling across the cut the right sign. We show that this remains useful if the two halves of $S$ are different. Some of the bonds across the cut are then missing, but each of them is present in one of the two symmetric sets, and adding a bond can only increase the largest eigenvalue. Hence $A(S)$ is at most the average of its values for the two symmetric sets (Lemma~\ref{lem:RP}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(0,0)}]
+\draw[line width=1.1pt] (0.000,0.000) -- (0.550,0.000);
+\draw[line width=1.1pt] (0.000,0.000) -- (0.000,0.550);
+\draw[line width=1.1pt] (0.550,0.000) -- (1.100,0.000);
+\draw[line width=1.1pt] (0.550,0.000) -- (0.550,0.550);
+\draw[black!18] (1.100,0.000) -- (1.650,0.000);
+\draw[line width=1.1pt] (1.100,0.000) -- (1.100,0.550);
+\draw[black!18] (1.650,0.000) -- (2.200,0.000);
+\draw[black!18] (1.650,0.000) -- (1.650,0.550);
+\draw[line width=1.1pt] (2.200,0.000) -- (2.750,0.000);
+\draw[line width=1.1pt] (2.200,0.000) -- (2.200,0.550);
+\draw[black!18] (2.750,0.000) -- (3.300,0.000);
+\draw[line width=1.1pt] (2.750,0.000) -- (2.750,0.550);
+\draw[black!18] (3.300,0.000) -- (3.850,0.000);
+\draw[black!18] (3.300,0.000) -- (3.300,0.550);
+\draw[black!18] (3.850,0.000) -- (3.850,0.550);
+\draw[line width=1.1pt] (0.000,0.550) -- (0.550,0.550);
+\draw[black!18] (0.000,0.550) -- (0.000,1.100);
+\draw[line width=1.1pt] (0.550,0.550) -- (1.100,0.550);
+\draw[line width=1.1pt] (0.550,0.550) -- (0.550,1.100);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.650,0.550);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.100,1.100);
+\draw[bluecut,line width=2.2pt] (1.650,0.550) -- (2.200,0.550);
+\draw[black!18] (1.650,0.550) -- (1.650,1.100);
+\draw[line width=1.1pt] (2.200,0.550) -- (2.750,0.550);
+\draw[line width=1.1pt] (2.200,0.550) -- (2.200,1.100);
+\draw[line width=1.1pt] (2.750,0.550) -- (3.300,0.550);
+\draw[line width=1.1pt] (2.750,0.550) -- (2.750,1.100);
+\draw[black!18] (3.300,0.550) -- (3.850,0.550);
+\draw[line width=1.1pt] (3.300,0.550) -- (3.300,1.100);
+\draw[black!18] (3.850,0.550) -- (3.850,1.100);
+\draw[black!18] (0.000,1.100) -- (0.550,1.100);
+\draw[black!18] (0.000,1.100) -- (0.000,1.650);
+\draw[line width=1.1pt] (0.550,1.100) -- (1.100,1.100);
+\draw[black!18] (0.550,1.100) -- (0.550,1.650);
+\draw[black!18] (1.100,1.100) -- (1.650,1.100);
+\draw[line width=1.1pt] (1.100,1.100) -- (1.100,1.650);
+\draw[black!18] (1.650,1.100) -- (2.200,1.100);
+\draw[black!18] (1.650,1.100) -- (1.650,1.650);
+\draw[line width=1.1pt] (2.200,1.100) -- (2.750,1.100);
+\draw[black!18] (2.200,1.100) -- (2.200,1.650);
+\draw[line width=1.1pt] (2.750,1.100) -- (3.300,1.100);
+\draw[black!18] (2.750,1.100) -- (2.750,1.650);
+\draw[line width=1.1pt] (3.300,1.100) -- (3.850,1.100);
+\draw[line width=1.1pt] (3.300,1.100) -- (3.300,1.650);
+\draw[black!18] (3.850,1.100) -- (3.850,1.650);
+\draw[black!18] (0.000,1.650) -- (0.550,1.650);
+\draw[black!18] (0.550,1.650) -- (1.100,1.650);
+\draw[line width=1.1pt] (1.100,1.650) -- (1.650,1.650);
+\draw[black!18] (1.650,1.650) -- (2.200,1.650);
+\draw[black!18] (2.200,1.650) -- (2.750,1.650);
+\draw[black!18] (2.750,1.650) -- (3.300,1.650);
+\draw[black!18] (3.300,1.650) -- (3.850,1.650);
+\draw[fill=provedline] (0.000,0.000) circle (0.11);
+\draw[fill=provedline] (0.550,0.000) circle (0.11);
+\draw[fill=provedline] (1.100,0.000) circle (0.11);
+\draw[fill=white] (1.650,0.000) circle (0.11);
+\draw[fill=provedline] (2.200,0.000) circle (0.11);
+\draw[fill=provedline] (2.750,0.000) circle (0.11);
+\draw[fill=white] (3.300,0.000) circle (0.11);
+\draw[fill=white] (3.850,0.000) circle (0.11);
+\draw[fill=provedline] (0.000,0.550) circle (0.11);
+\draw[fill=provedline] (0.550,0.550) circle (0.11);
+\draw[fill=provedline] (1.100,0.550) circle (0.11);
+\draw[fill=provedline] (1.650,0.550) circle (0.11);
+\draw[fill=provedline] (2.200,0.550) circle (0.11);
+\draw[fill=provedline] (2.750,0.550) circle (0.11);
+\draw[fill=provedline] (3.300,0.550) circle (0.11);
+\draw[fill=white] (3.850,0.550) circle (0.11);
+\draw[fill=white] (0.000,1.100) circle (0.11);
+\draw[fill=provedline] (0.550,1.100) circle (0.11);
+\draw[fill=provedline] (1.100,1.100) circle (0.11);
+\draw[fill=white] (1.650,1.100) circle (0.11);
+\draw[fill=provedline] (2.200,1.100) circle (0.11);
+\draw[fill=provedline] (2.750,1.100) circle (0.11);
+\draw[fill=provedline] (3.300,1.100) circle (0.11);
+\draw[fill=provedline] (3.850,1.100) circle (0.11);
+\draw[fill=white] (0.000,1.650) circle (0.11);
+\draw[fill=white] (0.550,1.650) circle (0.11);
+\draw[fill=provedline] (1.100,1.650) circle (0.11);
+\draw[fill=provedline] (1.650,1.650) circle (0.11);
+\draw[fill=white] (2.200,1.650) circle (0.11);
+\draw[fill=white] (2.750,1.650) circle (0.11);
+\draw[fill=provedline] (3.300,1.650) circle (0.11);
+\draw[fill=white] (3.850,1.650) circle (0.11);
+\draw[dashed,thick] (1.925,-0.4) -- (1.925,2.050);
+\node at (1.925,-0.75) {$A(S_-,S_+)$};
+\end{scope}
+
+\node at (4.6,0.83) {$\le\ \frac12$};
+\begin{scope}[shift={(5.4,0)}]
+\draw[line width=1.1pt] (0.000,0.000) -- (0.550,0.000);
+\draw[line width=1.1pt] (0.000,0.000) -- (0.000,0.550);
+\draw[line width=1.1pt] (0.550,0.000) -- (1.100,0.000);
+\draw[line width=1.1pt] (0.550,0.000) -- (0.550,0.550);
+\draw[black!18] (1.100,0.000) -- (1.650,0.000);
+\draw[line width=1.1pt] (1.100,0.000) -- (1.100,0.550);
+\draw[black!18] (1.650,0.000) -- (2.200,0.000);
+\draw[black!18] (1.650,0.000) -- (1.650,0.550);
+\draw[black!18] (2.200,0.000) -- (2.750,0.000);
+\draw[black!18] (2.200,0.000) -- (2.200,0.550);
+\draw[line width=1.1pt] (2.750,0.000) -- (3.300,0.000);
+\draw[line width=1.1pt] (2.750,0.000) -- (2.750,0.550);
+\draw[line width=1.1pt] (3.300,0.000) -- (3.850,0.000);
+\draw[line width=1.1pt] (3.300,0.000) -- (3.300,0.550);
+\draw[line width=1.1pt] (3.850,0.000) -- (3.850,0.550);
+\draw[line width=1.1pt] (0.000,0.550) -- (0.550,0.550);
+\draw[black!18] (0.000,0.550) -- (0.000,1.100);
+\draw[line width=1.1pt] (0.550,0.550) -- (1.100,0.550);
+\draw[line width=1.1pt] (0.550,0.550) -- (0.550,1.100);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.650,0.550);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.100,1.100);
+\draw[bluecut,line width=2.2pt] (1.650,0.550) -- (2.200,0.550);
+\draw[black!18] (1.650,0.550) -- (1.650,1.100);
+\draw[line width=1.1pt] (2.200,0.550) -- (2.750,0.550);
+\draw[black!18] (2.200,0.550) -- (2.200,1.100);
+\draw[line width=1.1pt] (2.750,0.550) -- (3.300,0.550);
+\draw[line width=1.1pt] (2.750,0.550) -- (2.750,1.100);
+\draw[line width=1.1pt] (3.300,0.550) -- (3.850,0.550);
+\draw[line width=1.1pt] (3.300,0.550) -- (3.300,1.100);
+\draw[black!18] (3.850,0.550) -- (3.850,1.100);
+\draw[black!18] (0.000,1.100) -- (0.550,1.100);
+\draw[black!18] (0.000,1.100) -- (0.000,1.650);
+\draw[line width=1.1pt] (0.550,1.100) -- (1.100,1.100);
+\draw[black!18] (0.550,1.100) -- (0.550,1.650);
+\draw[black!18] (1.100,1.100) -- (1.650,1.100);
+\draw[line width=1.1pt] (1.100,1.100) -- (1.100,1.650);
+\draw[black!18] (1.650,1.100) -- (2.200,1.100);
+\draw[black!18] (1.650,1.100) -- (1.650,1.650);
+\draw[black!18] (2.200,1.100) -- (2.750,1.100);
+\draw[black!18] (2.200,1.100) -- (2.200,1.650);
+\draw[line width=1.1pt] (2.750,1.100) -- (3.300,1.100);
+\draw[line width=1.1pt] (2.750,1.100) -- (2.750,1.650);
+\draw[black!18] (3.300,1.100) -- (3.850,1.100);
+\draw[black!18] (3.300,1.100) -- (3.300,1.650);
+\draw[black!18] (3.850,1.100) -- (3.850,1.650);
+\draw[black!18] (0.000,1.650) -- (0.550,1.650);
+\draw[black!18] (0.550,1.650) -- (1.100,1.650);
+\draw[line width=1.1pt] (1.100,1.650) -- (1.650,1.650);
+\draw[bluecut,line width=2.2pt] (1.650,1.650) -- (2.200,1.650);
+\draw[line width=1.1pt] (2.200,1.650) -- (2.750,1.650);
+\draw[black!18] (2.750,1.650) -- (3.300,1.650);
+\draw[black!18] (3.300,1.650) -- (3.850,1.650);
+\draw[fill=provedline] (0.000,0.000) circle (0.11);
+\draw[fill=provedline] (0.550,0.000) circle (0.11);
+\draw[fill=provedline] (1.100,0.000) circle (0.11);
+\draw[fill=white] (1.650,0.000) circle (0.11);
+\draw[fill=white] (2.200,0.000) circle (0.11);
+\draw[fill=provedline] (2.750,0.000) circle (0.11);
+\draw[fill=provedline] (3.300,0.000) circle (0.11);
+\draw[fill=provedline] (3.850,0.000) circle (0.11);
+\draw[fill=provedline] (0.000,0.550) circle (0.11);
+\draw[fill=provedline] (0.550,0.550) circle (0.11);
+\draw[fill=provedline] (1.100,0.550) circle (0.11);
+\draw[fill=provedline] (1.650,0.550) circle (0.11);
+\draw[fill=provedline] (2.200,0.550) circle (0.11);
+\draw[fill=provedline] (2.750,0.550) circle (0.11);
+\draw[fill=provedline] (3.300,0.550) circle (0.11);
+\draw[fill=provedline] (3.850,0.550) circle (0.11);
+\draw[fill=white] (0.000,1.100) circle (0.11);
+\draw[fill=provedline] (0.550,1.100) circle (0.11);
+\draw[fill=provedline] (1.100,1.100) circle (0.11);
+\draw[fill=white] (1.650,1.100) circle (0.11);
+\draw[fill=white] (2.200,1.100) circle (0.11);
+\draw[fill=provedline] (2.750,1.100) circle (0.11);
+\draw[fill=provedline] (3.300,1.100) circle (0.11);
+\draw[fill=white] (3.850,1.100) circle (0.11);
+\draw[fill=white] (0.000,1.650) circle (0.11);
+\draw[fill=white] (0.550,1.650) circle (0.11);
+\draw[fill=provedline] (1.100,1.650) circle (0.11);
+\draw[fill=provedline] (1.650,1.650) circle (0.11);
+\draw[fill=provedline] (2.200,1.650) circle (0.11);
+\draw[fill=provedline] (2.750,1.650) circle (0.11);
+\draw[fill=white] (3.300,1.650) circle (0.11);
+\draw[fill=white] (3.850,1.650) circle (0.11);
+\draw[dashed,thick] (1.925,-0.4) -- (1.925,2.050);
+\node at (1.925,-0.75) {$A(S_-,S_-)$};
+\end{scope}
+
+\node at (10.0,0.83) {$+\ \frac12$};
+\begin{scope}[shift={(10.8,0)}]
+\draw[black!18] (0.000,0.000) -- (0.550,0.000);
+\draw[black!18] (0.000,0.000) -- (0.000,0.550);
+\draw[black!18] (0.550,0.000) -- (1.100,0.000);
+\draw[black!18] (0.550,0.000) -- (0.550,0.550);
+\draw[line width=1.1pt] (1.100,0.000) -- (1.650,0.000);
+\draw[line width=1.1pt] (1.100,0.000) -- (1.100,0.550);
+\draw[bluecut,line width=2.2pt] (1.650,0.000) -- (2.200,0.000);
+\draw[line width=1.1pt] (1.650,0.000) -- (1.650,0.550);
+\draw[line width=1.1pt] (2.200,0.000) -- (2.750,0.000);
+\draw[line width=1.1pt] (2.200,0.000) -- (2.200,0.550);
+\draw[black!18] (2.750,0.000) -- (3.300,0.000);
+\draw[line width=1.1pt] (2.750,0.000) -- (2.750,0.550);
+\draw[black!18] (3.300,0.000) -- (3.850,0.000);
+\draw[black!18] (3.300,0.000) -- (3.300,0.550);
+\draw[black!18] (3.850,0.000) -- (3.850,0.550);
+\draw[black!18] (0.000,0.550) -- (0.550,0.550);
+\draw[black!18] (0.000,0.550) -- (0.000,1.100);
+\draw[line width=1.1pt] (0.550,0.550) -- (1.100,0.550);
+\draw[line width=1.1pt] (0.550,0.550) -- (0.550,1.100);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.650,0.550);
+\draw[line width=1.1pt] (1.100,0.550) -- (1.100,1.100);
+\draw[bluecut,line width=2.2pt] (1.650,0.550) -- (2.200,0.550);
+\draw[line width=1.1pt] (1.650,0.550) -- (1.650,1.100);
+\draw[line width=1.1pt] (2.200,0.550) -- (2.750,0.550);
+\draw[line width=1.1pt] (2.200,0.550) -- (2.200,1.100);
+\draw[line width=1.1pt] (2.750,0.550) -- (3.300,0.550);
+\draw[line width=1.1pt] (2.750,0.550) -- (2.750,1.100);
+\draw[black!18] (3.300,0.550) -- (3.850,0.550);
+\draw[line width=1.1pt] (3.300,0.550) -- (3.300,1.100);
+\draw[black!18] (3.850,0.550) -- (3.850,1.100);
+\draw[line width=1.1pt] (0.000,1.100) -- (0.550,1.100);
+\draw[black!18] (0.000,1.100) -- (0.000,1.650);
+\draw[line width=1.1pt] (0.550,1.100) -- (1.100,1.100);
+\draw[line width=1.1pt] (0.550,1.100) -- (0.550,1.650);
+\draw[line width=1.1pt] (1.100,1.100) -- (1.650,1.100);
+\draw[black!18] (1.100,1.100) -- (1.100,1.650);
+\draw[bluecut,line width=2.2pt] (1.650,1.100) -- (2.200,1.100);
+\draw[black!18] (1.650,1.100) -- (1.650,1.650);
+\draw[line width=1.1pt] (2.200,1.100) -- (2.750,1.100);
+\draw[black!18] (2.200,1.100) -- (2.200,1.650);
+\draw[line width=1.1pt] (2.750,1.100) -- (3.300,1.100);
+\draw[black!18] (2.750,1.100) -- (2.750,1.650);
+\draw[line width=1.1pt] (3.300,1.100) -- (3.850,1.100);
+\draw[line width=1.1pt] (3.300,1.100) -- (3.300,1.650);
+\draw[black!18] (3.850,1.100) -- (3.850,1.650);
+\draw[black!18] (0.000,1.650) -- (0.550,1.650);
+\draw[black!18] (0.550,1.650) -- (1.100,1.650);
+\draw[black!18] (1.100,1.650) -- (1.650,1.650);
+\draw[black!18] (1.650,1.650) -- (2.200,1.650);
+\draw[black!18] (2.200,1.650) -- (2.750,1.650);
+\draw[black!18] (2.750,1.650) -- (3.300,1.650);
+\draw[black!18] (3.300,1.650) -- (3.850,1.650);
+\draw[fill=white] (0.000,0.000) circle (0.11);
+\draw[fill=white] (0.550,0.000) circle (0.11);
+\draw[fill=provedline] (1.100,0.000) circle (0.11);
+\draw[fill=provedline] (1.650,0.000) circle (0.11);
+\draw[fill=provedline] (2.200,0.000) circle (0.11);
+\draw[fill=provedline] (2.750,0.000) circle (0.11);
+\draw[fill=white] (3.300,0.000) circle (0.11);
+\draw[fill=white] (3.850,0.000) circle (0.11);
+\draw[fill=white] (0.000,0.550) circle (0.11);
+\draw[fill=provedline] (0.550,0.550) circle (0.11);
+\draw[fill=provedline] (1.100,0.550) circle (0.11);
+\draw[fill=provedline] (1.650,0.550) circle (0.11);
+\draw[fill=provedline] (2.200,0.550) circle (0.11);
+\draw[fill=provedline] (2.750,0.550) circle (0.11);
+\draw[fill=provedline] (3.300,0.550) circle (0.11);
+\draw[fill=white] (3.850,0.550) circle (0.11);
+\draw[fill=provedline] (0.000,1.100) circle (0.11);
+\draw[fill=provedline] (0.550,1.100) circle (0.11);
+\draw[fill=provedline] (1.100,1.100) circle (0.11);
+\draw[fill=provedline] (1.650,1.100) circle (0.11);
+\draw[fill=provedline] (2.200,1.100) circle (0.11);
+\draw[fill=provedline] (2.750,1.100) circle (0.11);
+\draw[fill=provedline] (3.300,1.100) circle (0.11);
+\draw[fill=provedline] (3.850,1.100) circle (0.11);
+\draw[fill=white] (0.000,1.650) circle (0.11);
+\draw[fill=provedline] (0.550,1.650) circle (0.11);
+\draw[fill=white] (1.100,1.650) circle (0.11);
+\draw[fill=white] (1.650,1.650) circle (0.11);
+\draw[fill=white] (2.200,1.650) circle (0.11);
+\draw[fill=white] (2.750,1.650) circle (0.11);
+\draw[fill=provedline] (3.300,1.650) circle (0.11);
+\draw[fill=white] (3.850,1.650) circle (0.11);
+\draw[dashed,thick] (1.925,-0.4) -- (1.925,2.050);
+\node at (1.925,-0.75) {$A(S_+,S_+)$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{The reflection step. Filled green circles are electrons, and open white circles are holes. The set on the left is cut at the dashed line, and the other two sets are symmetric. Each of them repeats one half of the first set. The occupied bonds across the cut are drawn as thick blue lines. The first set may have fewer of them than the other two, and this only helps in Lemma~\ref{lem:RP}. The torus is also cut at its outer edge, which is not shown.}
+\label{fig:reflection}
+\end{figure}
+
+
+We divide the lattice into blocks and repeat the reflections until all blocks look the same. This is a chessboard estimate (Lemma~\ref{lem:chess}). Blocks of one site would only give $A(S)\le a_L\abs S$, because they do not see the boundary of $S$. So we take blocks of two neighbors. If both sites of every block are occupied, we have the antiferromagnet, and each block contributes $2a_L$. Empty blocks contribute nothing. If exactly one site of every block is occupied, then the occupied sites form double layers, each electron has only $2d-1$ neighbors, and a bound of Anderson \cite{Anderson} shows that each block contributes at most $\frac d2$.
+
+By \eqref{eq:gap} the antiferromagnet contributes more than $\frac d2$ for each electron. So we lose at least $a_L-\frac d2$ for every block with exactly one electron. The mean number of these blocks over all $2d$ divisions into blocks is $\frac1{2d}b(S)$, and this gives the central estimate with $\lambda_L=\frac1{2d}(a_L-\frac d2)$.
+
+Finally we let the electrons move. A hop requires a bond between an electron and a hole, and we show that hopping gains at most $\abs t$ per such bond in expectation. This is \eqref{eq:main}. The corollaries follow if we compare the ground state with a state in which the electrons fill a set with the shortest possible boundary.
+
+\subsection{Reflection positivity with holes}
+For $S\subset\Lambda$ let $\cH_S=(\C^2)^{\otimes S}$, and let $A(S)$ be the largest eigenvalue of $\sum_{\langle x,y\rangle\subset S}P_{xy}$ on $\cH_S$. So $A(\Lambda)=a_LN$.
+
+We cut the torus by two hyperplanes, perpendicular to one of the coordinate directions and halfway between lattice sites, into two halves $\Lambda_-$ and $\Lambda_+$ of equal size. Let $\vartheta$ be the reflection that exchanges them. A set $S\subset\Lambda$ is described by $S_-=S\cap\Lambda_-$ and $S_+=\vartheta(S\cap\Lambda_+)$, two subsets of $\Lambda_-$, and we write $A(S)=A(S_-,S_+)$.
+
+\begin{lemma}\label{lem:RP}
+$A(S_-,S_+)\le\frac12A(S_-,S_-)+\frac12A(S_+,S_+)$.
+\end{lemma}
+\begin{proof}
+This is the argument of \cite{DLS,KLS}, and we only have to see that the sets may be different. We identify the spins in $S\cap\Lambda_+$ with those in $S_+$. Let $\Theta$ be the time reversal on $\cH_{S_\pm}$, an antiunitary map with $\Theta\Sb_x\Theta^{-1}=-\Sb_x$. Let $\partial$ be the set of the $x\in\Lambda_-$ for which $x$ and $\vartheta x$ are neighbors. For $x\in\partial\cap S_-\cap S_+$
+\[
+ P_{x,\vartheta x}=\tfrac14+\sum_{a=1}^3S^a_x\otimes\Theta S^a_x\Theta^{-1}\qquad\text{on }\cH_{S_-}\otimes\cH_{S_+} .
+\]
+If $x\in\partial$ belongs to only one of the two sets, there is no such term. The other terms are $D_-\otimes1$ and $1\otimes D_+$, where $D_\pm$ is the sum of the $P_{xy}$ over the bonds in $S_\pm$, and $\Theta D_\pm\Theta^{-1}=D_\pm$. Let $\psi\in\cH_{S_-}\otimes\cH_{S_+}$ be a normalized vector. By the Schmidt decomposition there are orthonormal vectors $u_k\in\cH_{S_-}$ and $v_k\in\cH_{S_+}$ and $s_k>0$ with $\psi=\sum_ks_ku_k\otimes\Theta v_k$ and $\sum_ks_k^2=1$. For self-adjoint $X$ on $\cH_{S_-}$ and $Y$ on $\cH_{S_+}$
+\[
+ \ip\psi{X\otimes\Theta Y\Theta^{-1}\,\psi}=\sum_{k,l}s_ks_l\ip{u_k}{Xu_l}\overline{\ip{v_k}{Yv_l}}\le\frac12\sum_{k,l}s_ks_l\abs{\ip{u_k}{Xu_l}}^2+\frac12\sum_{k,l}s_ks_l\abs{\ip{v_k}{Yv_l}}^2 .
+\]
+On $\cH_{S_-}\otimes\cH_{S_-}$ with $\psi_-=\sum_ks_ku_k\otimes\Theta u_k$ the first sum on the right side is the expectation of $X\otimes\Theta X\Theta^{-1}$, and similarly the second sum is the expectation of $Y\otimes\Theta Y\Theta^{-1}$ in $\psi_+=\sum_ks_kv_k\otimes\Theta v_k$. We use this with $X$ and $Y$ both given by $S_x^a$. The terms with $D_\pm$ have the expectations $\sum_ks_k^2\ip{u_k}{D_-u_k}$ and $\sum_ks_k^2\ip{v_k}{D_+v_k}$, and in $\psi_-$ and $\psi_+$ each of them occurs twice. So the expectation of $\sum P_{xy}$ in $\psi$ is at most half of the sum of the expectations in $\psi_-$ and $\psi_+$. There we have added the terms with $x\in\partial$ that belong to only one of the sets $S_\pm$, and they are nonnegative.
+\end{proof}
+
+\subsection{Blocks of two sites}
+We fix a coordinate direction and divide $\Lambda$ into blocks of two neighbors in this direction. There are two ways to do this. In the fixed direction we use only the hyperplanes between blocks, and in the other directions all hyperplanes halfway between lattice sites. The reflections at these hyperplanes map blocks to blocks, and we can identify all blocks with one block $Q_0$ by a sequence of such reflections. The result does not depend on the sequence, because $\frac L2$ and $L$ are even. For $c\subset Q_0$ let $S_c\subset\Lambda$ be the set that has the content $c$ in every block. Every $S\subset\Lambda$ has contents $c_Q(S)\subset Q_0$ in the blocks $Q$.
+
+\begin{lemma}\label{lem:chess}
+$A(S)\le\sum_Q\frac2N\,A\big(S_{c_Q(S)}\big)$ for every $S\subset\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $g(S)$ be the difference of the left and the right side. The reflections do not change the contents of the blocks. So Lemma~\ref{lem:RP} gives $g(S_-,S_+)\le\frac12g(S_-,S_-)+\frac12g(S_+,S_+)$, and if $S$ is a maximizer of $g$, then the two reflected sets are maximizers as well. For a coordinate direction we consider the layers of blocks perpendicular to it. Their number $n$ is even. Let $k$ be the largest number of consecutive layers with equal contents that occurs in a maximizer. If $k<n$, we take a hyperplane at the end of such a sequence of layers and reflect the half of the torus that contains $\min(k,\frac n2)$ of these layers. This gives a maximizer with $2\min(k,\frac n2)>k$ consecutive equal layers, a contradiction. So there is a maximizer whose contents do not depend on the first coordinate of the blocks. We repeat this for the other directions within the set of the maximizers that already have the property for the previous directions. The reflections in the new direction do not destroy it. In the end there is a maximizer of the form $S_c$, and $g(S_c)=0$. So $g\le0$.
+\end{proof}
+
+\begin{lemma}\label{lem:static}
+$A(S)\le a_L\abs S-\lambda_L\,b(S)$ for every $S\subset\Lambda$.
+\end{lemma}
+\begin{proof}
+If $c=Q_0$, then $S_c=\Lambda$ and $\frac2NA(S_c)=2a_L$. If $c=\emptyset$, then $A(S_c)=0$. Let $c$ consist of one site. In the fixed direction the pattern $S_c$ has pairs of occupied and pairs of empty layers. So every site in $S_c$ has $2d-1$ neighbors in $S_c$. For a spin $\Sb_0$ and $z$ other spins with the sum $\Sb'$ the largest eigenvalue of $\sum_{i=1}^zP_{0i}=\frac z4-\Sb_0\cdot\Sb'$ is $\frac z4+\frac12(\frac z2+1)=\frac{z+1}2$. This is the bound of Anderson \cite{Anderson}. We use it for $z=2d-1$. Since every bond has two ends, $A(S_c)\le\frac12\cdot\frac N2\cdot d$ and $\frac2NA(S_c)\le\frac d2$.
+
+By Lemma~\ref{lem:chess} $A(S)$ is at most the sum of $2a_L$ over the blocks with two sites in $S$ and of $\frac d2$ over the blocks with one site in $S$. This is $a_L\abs S-(a_L-\frac d2)b'(S)$, where $b'(S)$ is the number of the blocks with exactly one site in $S$. We take the average over the $d$ directions and the two ways to divide $\Lambda$ into blocks. Every bond is a block in exactly one of these $2d$ cases. So the average of $b'(S)$ is $\frac1{2d}b(S)$.
+\end{proof}
+
+\subsection{Proof of the theorem and the corollaries}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\psi=\sum_S\psi_S$ be a state with $N_e$ electrons, where $S$ is the set of the occupied sites in $\psi_S$. The exchange term does not change $S$, so by Lemma~\ref{lem:static} its expectation is at least $-J\sum_S(a_LN_e-\lambda_Lb(S))\norm{\psi_S}^2$. The hop over a bond $\beta$ maps $\psi_S$ to zero, unless $\beta$ has exactly one end in $S$. In this case it moves the electron to the other end of $\beta$. This is a unitary map from the states with the occupied set $S$ to the states with another set $S^\beta$, and $(S^\beta)^\beta=S$. So
+\[
+ \Big|\Big\langle\psi,\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)\psi\Big\rangle\Big|\le\sum_\beta\sum_S\norm{\psi_{S^\beta}}\norm{\psi_S}\le\sum_\beta\sum_S\norm{\psi_S}^2=\sum_Sb(S)\norm{\psi_S}^2 ,
+\]
+where $\beta$ and $S$ run over the pairs for which $\beta$ has exactly one end in $S$. This proves \eqref{eq:main}.
+
+For \eqref{eq:gap} we divide $\Lambda$ into pairs of neighbors and take the product of the states $\cos\varphi\,\lvert\uparrow\downarrow\rangle-\sin\varphi\,\lvert\downarrow\uparrow\rangle$ of the pairs, where the first spin is on the even sublattice. Let $s=\sin2\varphi$. The expectation of $\Sb_x\cdot\Sb_y$ is $-\frac14-\frac s2$ for the bond of a pair, and $-\frac14\cos^22\varphi=-\frac14(1-s^2)$ for every other bond. There are $\frac N2$ pair bonds and $(2d-1)\frac N2$ remaining bonds. So
+\[
+ 2a_L\ge\frac{2d}4+\frac14+\frac s2+\frac{2d-1}4(1-s^2)=d+\frac s2-\frac{2d-1}4s^2 .
+\]
+With $s=\frac1{2d-1}$ this is $d+\frac1{4(2d-1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:energy}]
+The lower bound follows from \eqref{eq:main}. The ground state of the Heisenberg antiferromagnet on $\Lambda$ is unique \cite{LM}. So it is invariant under the symmetries of $\Lambda$, and the expectation of $P_{xy}$ is $a_L/d$ for every bond. The number of the bonds with at least one end outside of a set $S$ is $d\,\abs{\Lambda\setminus S}+\frac12b(S)$. The restriction of this state to the spins in $S$ is a density matrix on $\cH_S$, so
+\begin{equation}\label{eq:trial}
+ A(S)\ge a_LN-\frac{a_L}d\Big(d\,\abs{\Lambda\setminus S}+\tfrac12b(S)\Big)=a_L\abs S-\frac{a_L}{2d}\,b(S) .
+\end{equation}
+For a set $S$ with $N_e$ elements we take a state of $\cH_S$ with the largest value of the exchange. The expectation of the hops in it is zero. So $E(N_e)\le-JA(S)$, for all $J>0$, and we choose the best $S$. Together with \eqref{eq:main} this proves the bound for $\langle\mathsf B\rangle$ in a ground state. Since $b_{\min}(n)\le CN^{1-1/d}$ for all $n$, the last claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cluster}]
+Let $T$ be the set of the empty sites, $\abs T=h$, and let $T_1,T_2,\dots$ be its connected components. A neighbor of a site in $T_i$ that does not belong to $T_i$ does not belong to $T$. So $b(T)=\sum_ib(T_i)$. For $d=1$ every $b(T_i)$ is $2$, and $b_{\min}(N_e)=2$. This proves (i). For (ii) we may assume $\eta\le\frac12$, because $\gamma_L\ge\frac{a_L}{2d\lambda_L}\ge1$, and so the claim is trivial for $\eta>\frac12$ and $C_d\ge2$. There are $c,C>0$, depending on $d$, such that $b(S)\ge c\abs S^{1-1/d}$ for all $S\subset\Lambda$ with $0<\abs S\le\frac N2$, see \cite{BL,DS}, and $b_{\min}(n)\le Cn^{1-1/d}$ for $1\le n\le N$. If $\abs{T_i}<\eta h$, then $\abs{T_i}\le\frac N2$. So
+\[
+ \sum_{\abs{T_i}<\eta h}\abs{T_i}\le(\eta h)^{1/d}\sum_{\abs{T_i}<\eta h}\abs{T_i}^{1-1/d}\le\frac{(\eta h)^{1/d}}c\,b(T) .
+\]
+We take the expectation in the ground state and use Corollary~\ref{cor:energy} and $b_{\min}(N_e)=b_{\min}(h)\le Ch^{1-1/d}$. The proof for the electrons is the same.
+\end{proof}
+
+\subsection{Other particles and longer hops}\label{sec:extensions}
+The proof of Theorem~\ref{thm:main} uses only one property of the hops. A hop moves a particle from an occupied site to an empty site, and this takes a bond with exactly one end in $S$. The theorem therefore also holds for hard-core bosons with spin $\frac12$, and for complex amplitudes $t_{xy}$ with $\abs{t_{xy}}\le\abs t$. It extends with another constant to finite-range hopping as well, since any path of bonds from an occupied site to an empty one contains a bond between $S$ and its complement. For fixed $d$ and $r$, assume that the Hermitian hopping amplitudes vanish beyond graph distance $r$ and satisfy $\abs{t_{xy}}\le\abs t$. The number of possible hops is then at most $C_{d,r}\,b(S)$, and \eqref{eq:main} holds with its kinetic coefficient $\abs t$ replaced by $C_{d,r}\abs t$. The estimate \eqref{eq:gap} is unchanged.
+
+\section{Discussion}\label{sec:discussion}
+We have shown that strong exchange separates electrons and holes completely in every dimension, and that they separate in space. The proof compares two numbers for each bond between an electron and a hole, the exchange energy lost and the kinetic energy gained. Together these estimates are far from sharp: Canli \cite{Canli} shows that the threshold $J_c(d)$ of Proposition~\ref{prop:threshold} is at most $8$ in every dimension, whereas our explicit bound $16d(2d-1)$ grows like $d^2$. We now ask what determines the threshold, and what the ground states look like above and below it.
+
+Finite groups of electrons determine the threshold. Let $\varepsilon_n(J)$ denote the infimum of the energy of $n$ electrons on $\Z^d$. As we prove in Appendix~\ref{app:groups}, the separation is complete if and only if $\varepsilon_n(J)\ge-naJ$ for all $n\ge1$. In other words, complete separation fails exactly when some finite group of electrons has lower energy on the empty lattice than the same number of electrons in the antiferromagnet, and the size of this group may depend on $J$.
+
+For $d=2$ Hellberg and Manousakis \cite{HM95} found numerically that pairs reach the energy $-2aJ$ at $J\approx3.4367\,\abs t$, and that groups of four electrons do not bind there. This suggests that pairs are the first to leave the antiferromagnet when $J$ decreases.
+
+\begin{conjecture}[Pairs determine the threshold]\label{conj:pairs}
+Let $d=2$. The separation is complete if and only if $\varepsilon_2(J)\ge-2aJ$.
+\end{conjecture}
+
+Combined with the numerical calculation in \cite{HM95}, this would place $J_c(2)$ near $3.44$, whereas the best rigorous upper bound that we know is $J_c(2)\le3.75$ \cite{Qian3}. Only one direction of the conjecture remains open: showing that no larger group of electrons leaves the antiferromagnet at a higher value of $J$ than a pair.
+
+Corollary~\ref{cor:cluster} leaves open whether the holes form one cluster or several. Since two clusters of comparable size have a longer boundary than one, we expect that there is only one large cluster.
+
+\begin{conjecture}[One cluster]\label{conj:cluster}
+Let $d\ge2$, $J>16d(2d-1)\abs t$ and $0<\delta<1$. If $L\to\infty$ and $h/N\to\delta$, then the expected fraction of the holes that lie outside of the largest cluster tends to zero in the ground states. The same holds for the electrons.
+\end{conjecture}
+
+A proof along these lines would need the energy of the boundary to leading order, since the two bounds in Corollary~\ref{cor:energy} have the same order but different constants.
+
+\begin{question}[Positive temperature]\label{q:temperature}
+Let $d\ge2$ and let $J/\abs t$ be large. Is the free energy per site affine on an interval of densities at small positive temperature?
+\end{question}
+
+Reflection positivity still holds at positive temperature when the electrons do not move, but the entropy of their positions now favors mixing, and the hops have to be controlled at the same time. For small $J/\abs t$ and $d=2,3$, the corresponding result is proved in \cite{R}.
+
+\begin{question}[Moderate exchange]\label{q:moderate}
+Does the $t$-$J$ model on the square lattice separate into two phases for all $J>0$, as Emery, Kivelson and Lin proposed?
+\end{question}
+
+Separation is known for sufficiently small $J/\abs t$ \cite{V} and for $J\ge3.75\abs t$ \cite{Qian3}, while we know of no proof in the intermediate range. If the model does separate there into the antiferromagnet without holes and a second phase, then by Proposition~\ref{prop:threshold} the second phase must contain electrons whenever $J<J_c(2)\abs t$. Since the values of $J/t$ used for the copper oxides lie well below $3.75$ and the result for small $J/\abs t$ gives no explicit threshold, neither result is known to cover them.
+
+\appendix
+\section{The threshold}\label{app:threshold}
+\subsection{A common threshold for the energy and the separation in space}
+\begin{proof}[Proof of Proposition~\ref{prop:threshold}]
+\emph{The energy per site.} We first fix $J>0$ and show that $E(N_e)/N$ has a limit $e_J(\delta)$ if $N_e/N\to1-\delta$, and that $e_J$ is convex and continuous on $[0,1]$. We cut a large box into smaller boxes and single sites that are left over, and we fix the number of electrons in each of them. In the product of the ground states of these pieces the hops between different pieces have the expectation zero, because they change the numbers of electrons, and the terms $-JP_{xy}$ between different pieces are not positive. So the energy of the large box is at most the sum of the energies of the pieces. The energies of the torus and of the box with the same sites and open boundary differ by at most $C(\abs t+J)L^{d-1}$. By the usual argument for subadditive functions the limit exists for $0<\delta<1$ and is convex in $\delta$. By \eqref{eq:main}, where $\lambda_L\ge0$ and $b(S)\le2d\min(\abs S,\abs{\Lambda\setminus S})$, and by the upper bound in Corollary~\ref{cor:energy}, which holds for all $J>0$,
+\[
+ -a_LJ\,\frac{N_e}N-2d\abs t\min\Big(\frac{N_e}N,1-\frac{N_e}N\Big)\ \le\ \frac{E(N_e)}N\ \le\ -a_LJ\,\frac{N_e}N+\frac{a_L}{2d}\,J\,\frac{b_{\min}(N_e)}N .
+\]
+Both sides have the same limit if $N_e/N$ tends to $0$ or to $1$. So the limit $e_J(\delta)$ exists also at $\delta=1$ and $\delta=0$, it satisfies $-aJ(1-\delta)-2d\abs t\min(\delta,1-\delta)\le e_J(\delta)\le-aJ(1-\delta)$ on $[0,1]$, and $e_J$ is continuous at the end points.
+
+\emph{All densities or none.} The function $g(\delta)=e_J(\delta)+aJ(1-\delta)$ is convex, it is not positive, and $g(0)=g(1)=0$. If $g$ vanishes at one point of the open interval, then it has its maximum there, and a convex function with this property is constant. So $g=0$ either on the whole interval $[0,1]$ or at no point of $(0,1)$. We call $J$ complete in the first case.
+
+\emph{One threshold.} Since $L$ is even, the change of the sign of $c_{x\sigma}$ on one sublattice replaces $t$ by $-t$, and $H/\abs t$ depends only on $J/\abs t$ and the sign of $t$. So it depends only on $J/\abs t$ whether $J$ is complete. If $J_0$ is complete and $J_1\ge J_0$, then $J_1$ is complete, because $\sum P_{xy}\le a_LN_e$ by Lemma~\ref{lem:static}. For a fixed $\delta$ the function $J\mapsto e_J(\delta)$ is a limit of minima of affine functions. So it is concave and hence continuous for $J>0$, and the set of the complete values is closed. It contains every $J\ge\abs t/\lambda$ by \eqref{eq:main}, because $\mathsf B\le dN$ and $\lambda_L\to\lambda$. It contains no $J<2d\abs t/a$, because a small density $n$ of electrons with parallel spins has the energy $-2d\abs t\,n+O(n^{1+2/d})$ per site. So the set of the complete values is a closed half-line, and we define $J_c(d)\abs t$ as its smallest element. This proves (i), (ii) and the two inner inequalities in \eqref{eq:Jc}. The last one is \eqref{eq:gap}. For the first one we use the bound of Anderson from the proof of Lemma~\ref{lem:static} with $z=2d$. It gives $A(\Lambda)\le\frac12N\frac{2d+1}2$, so $a\le\frac{2d+1}4$.
+
+\emph{Separation in space.} To prove (iii), let $J_*=J_c(d)\abs t<J$, and let $E_J(N_e)$ be the lowest energy at the exchange $J$. In a ground state for $J$ the expectation of the Hamiltonian with the exchange $J_*$ is at least $E_{J_*}(N_e)$. So Lemma~\ref{lem:static} gives
+\[
+ E_J(N_e)=\langle H\rangle\ \ge\ E_{J_*}(N_e)-(J-J_*)\big(a_LN_e-\lambda_L\langle\mathsf B\rangle\big) .
+\]
+Together with the upper bound for $E_J(N_e)$ in Corollary~\ref{cor:energy}, which holds for all $J>0$, we obtain
+\[
+ (J-J_*)\,\lambda_L\,\langle\mathsf B\rangle\ \le\ -E_{J_*}(N_e)-a_LJ_*N_e+\frac{a_L}{2d}\,J\,b_{\min}(N_e) .
+\]
+We divide by $N$. Since $J_*$ is complete, the first two terms on the right side cancel in the limit along every sequence for which $N_e/N$ converges, and $b_{\min}(N_e)\le CN^{1-1/d}$. Every sequence of densities has a convergent subsequence, so $\langle\mathsf B\rangle/N\to0$ uniformly in $N_e$. A cube that contains both electrons and holes contains a bond between an electron and a hole. The cubes are disjoint, so there are at most $\mathsf B$ such cubes.
+
+For (iv) let $J<J_c(d)\abs t$. In a ground state \eqref{eq:main} gives
+\[
+ (\abs t-\lambda_LJ)\,\langle\mathsf B\rangle\ \ge\ -a_LJN_e-E(N_e) .
+\]
+The right side divided by $N$ tends to $-g(\delta)$, which is positive by (ii). The factor on the left side tends to $\abs t-\lambda J$, which is positive because $J<J_c(d)\abs t\le\abs t/\lambda$.
+\end{proof}
+
+\subsection{The values in Table~\ref{tab:constants}}\label{app:values}
+For $d=1$ we have $a=\ln2$ \cite{Hulthen}. For $d=2$ the certified bound for the energy in \cite{Chadha} gives $a\ge1.168047$, and the numerical value is $a\approx1.16944$ \cite{Sandvik}. For $d=3$ we use the numerical value $a\approx1.65233$ \cite{VC}. These numbers give the bounds $1/\lambda$ and $2d/a$ in \eqref{eq:Jc}.
+
+For $d=1$ bound pairs of electrons improve the lower bound. For $J>2\abs t$ two electrons on $\Z$ in the singlet state have the ground state energy $-J-4t^2/J$. When we place one such pair in each of many long intervals, we see that the separation is not complete for $2\abs t<J<2\abs t(2\ln2-1)^{-1/2}$. The upper end of this range exceeds $3.21\abs t$. For $d=2$ the corresponding value was calculated numerically in \cite{HM95}. The bound $2d/a$ for $d=2$ is already contained in \cite{Qian1}. Canli \cite{Canli} proves, by the same convexity argument as in the proof of Proposition~\ref{prop:threshold}, that the energy per site is strictly below the straight line at every density for $J<3.2\abs t$ in $d=2$, and for $d=1$ below the same upper end as here.
+
+\subsection{Finite groups of electrons}\label{app:groups}
+Let $\varepsilon_n(J)$ be the infimum of the energy of $n$ electrons on $\Z^d$. We show that the separation is complete at $J$ if and only if $\varepsilon_n(J)\ge-naJ$ for all $n\ge1$.
+
+Assume that $\varepsilon_n(J)<-naJ$ for some $n$. For fixed $n$ the Hamiltonian is bounded, and the states that vanish outside of a finite box are dense. One of them therefore has energy below $-naJ$, and we may choose the box large enough to contain more than $n$ sites. We place copies of this state in disjoint boxes. The hops between boxes have zero expectation and the exchange energy between them is not positive, so at the resulting density the energy per site lies below the straight line and the separation is not complete. Conversely, if the separation is not complete, then by Proposition~\ref{prop:threshold} the limiting energy per site is strictly below the line at every density $0<\delta<1$, and the same limit holds for boxes with open boundary. Hence some finite box with open boundary has energy below $-naJ$ for some number $n$ of electrons. Its ground state is a trial state on $\Z^d$, since hops out of the box have zero expectation and the exchange with empty sites vanishes. This gives $\varepsilon_n(J)<-naJ$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Anderson} P. W. Anderson, Limits on the energy of the antiferromagnetic ground state, Phys. Rev. \textbf{83} (1951), 1260.
+\bibitem{ABKR} D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annu. Rev. Condens. Matter Phys. \textbf{13} (2022), 239--274.
+\bibitem{BL} B. Bollob\'as and I. Leader, Edge-isoperimetric inequalities in the grid, Combinatorica \textbf{11} (1991), 299--314.
+\bibitem{Canli} A. Canli, Phase separation and small clusters of holes in the $t$-$J_z$ model, preprint, December 2026, \url{https://github.com/arhancanli/physics-papers/tree/main/hole-clusters}.
+\bibitem{Chadha} N. Chadha, T. Wang, P. A. Nosov, M. G. Scheer and E. Khalaf, Establishing N\'eel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof, preprint, 2026, arXiv:2611.03241.
+\bibitem{CKS} L. Chayes, R. Koteck\'y and S. B. Shlosman, Aggregation and intermediate phases in dilute spin systems, Comm. Math. Phys. \textbf{171} (1995), 203--232.
+\bibitem{Chen} Y. Chen, Phase separation for every $J/t\ge3.82$, Physics Commons (PC-90682), December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6375}.
+\bibitem{CRT} P. Corboz, T. M. Rice and M. Troyer, Competing states in the $t$-$J$ model: uniform $d$-wave state versus stripe state, Phys. Rev. Lett. \textbf{113} (2014), 046402.
+\bibitem{DS} S. Diskin and W. Samotij, Isoperimetry in product graphs, preprint, 2024, arXiv:2407.02058.
+\bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, J. Stat. Phys. \textbf{18} (1978), 335--383.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FKT} E. Fradkin, S. A. Kivelson and J. M. Tranquada, Colloquium: Theory of intertwined orders in high temperature superconductors, Rev. Mod. Phys. \textbf{87} (2015), 457--482.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{IV} D. Goel, Light doping splits the 3D $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595349.
+\bibitem{V} D. Goel, Emery--Kivelson--Lin (1990) phase separation holds in the lightly doped square-lattice $t$-$J$ model at fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595403.
+\bibitem{R} D. Goel, Light doping splits the Hubbard model into two phases at small positive temperature at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25603588.
+\bibitem{HM95} C. S. Hellberg and E. Manousakis, Two-dimensional $t$-$J$ model at low electron density, Phys. Rev. B \textbf{52} (1995), 4639--4642.
+\bibitem{HM} C. S. Hellberg and E. Manousakis, Phase separation at all interaction strengths in the $t$-$J$ model, Phys. Rev. Lett. \textbf{78} (1997), 4609--4612.
+\bibitem{Hulthen} L. Hulth\'en, \"Uber das Austauschproblem eines Kristalles, Ark. Mat. Astron. Fys. \textbf{26A} (1938), no. 11, 1--106.
+\bibitem{JDAI} JD AI Research Labs, Complete phase separation for the square-lattice $t$-$J$ model at $J/t\ge4000/627$, Physics Commons (PC-90682), December 2026, \url{https://github.com/JD-AI-Research-Labs/physics-commons-pc90682}.
+\bibitem{KLS} T. Kennedy, E. H. Lieb and B. S. Shastry, Existence of N\'eel order in some spin-$\frac12$ Heisenberg antiferromagnets, J. Stat. Phys. \textbf{53} (1988), 1019--1030.
+\bibitem{KEL} S. A. Kivelson, V. J. Emery and H. Q. Lin, Doped antiferromagnets in the weak-hopping limit, Phys. Rev. B \textbf{42} (1990), 6523--6530.
+\bibitem{LM} E. Lieb and D. Mattis, Ordering energy levels of interacting spin systems, J. Math. Phys. \textbf{3} (1962), 749--751.
+\bibitem{Ogata} M. Ogata, M. U. Luchini, S. Sorella and F. F. Assaad, Phase diagram of the one-dimensional $t$-$J$ model, Phys. Rev. Lett. \textbf{66} (1991), 2388--2391.
+\bibitem{PL} W. O. Putikka and M. U. Luchini, Limits on phase separation for two-dimensional strongly correlated electrons, Phys. Rev. B \textbf{62} (2000), 1684--1687.
+\bibitem{Qian1} Q. Qian, Complete phase separation for $J/t$ at least eight via a finite-volume perimeter inequality, Physics Commons (PC-90682), December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5559}.
+\bibitem{Qian2} Q. Qian, Complete phase separation at $J/t$ at least $6.05$ via a depleted-lattice certificate, Physics Commons (PC-90682), December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5899}.
+\bibitem{Qian3} Q. Qian, Self-contained complete phase separation in the 2D $t$-$J$ model for $J/t\ge15/4=3.75$, Physics Commons (PC-90682), December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6827}.
+\bibitem{Qiao} M. Qiao et al., Realization of a doped quantum antiferromagnet in a Rydberg tweezer array, Nature \textbf{644} (2025), 889--895.
+\bibitem{Sandvik} A. W. Sandvik, High-precision ground state parameters of the two-dimensional spin-1/2 Heisenberg model on the square lattice, J. Stat. Mech. (2026), 043101.
+\bibitem{VC} P. C. G. Vlaar and P. Corboz, Simulation of three-dimensional quantum systems with projected entangled-pair states, Phys. Rev. B \textbf{103} (2021), 205137.
+\bibitem{WS} S. R. White and D. J. Scalapino, Phase separation and stripe formation in the two-dimensional $t$-$J$ model: a comparison of numerical results, Phys. Rev. B \textbf{61} (2000), 6320--6326.
+\end{thebibliography}
+
+\end{document}
