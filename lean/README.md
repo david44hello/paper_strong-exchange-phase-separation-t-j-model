@@ -1,13 +1,14 @@
 <!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-25-000239](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000239&version=1).**
 
-All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+**Partial formalization of version 3 (all 6 core main results from version 1 proved unconditionally).** Theorem 1.1, Corollary 1.2 (finite-volume and thermodynamic-limit), Corollary 1.3 (i) and (ii), and the abstract's bound on holes outside the n largest clusters (with an electron counterpart) are proved using only Lean's three standard axioms, with no external results assumed (6 additional supporting results are proved in the library without Comparator comparison). **Version 3 superseding scope note (the signed record below is preserved verbatim from version 1, with version 1's title and numbering):** Version 3 (*Strong Exchange Completely Separates Electrons from Holes in the t-J Model in Every Dimension*) adds results not formalized here: Proposition 1.4 (the single complete-separation threshold J_c(d), Eq. (1.4), parts (i)-(iv), and Appendix A.1, which incorporates the monotonicity in J), Appendix A.3 (finite groups of electrons), Table 1 and the threshold comparisons of Section 1.2 and Appendix A.2 (10.4 for d = 1 from a = ln 2; 23.81 for d = 2 using the cited certified energy bound of arXiv:2611.03241; 39.4 for d = 3 from numerical estimates; and the lower bounds, including the free-fermion and 1D pair-binding bounds), the Section 1.3 related-work discussion, Section 2.5 (renumbered from Section 1 in version 1: the finite-range hopping extension proved below corresponds to Section 2.5, while the hard-core spin-1/2 boson remark and the constant 1 for nearest-neighbor complex amplitudes are not formalized), Figures 1-3, and Section 3 (Conjectures 3.1-3.2 and Open Questions 3.3-3.4); the other version 1 omissions listed below (including the unrestricted all-J > 0 upper bound of Corollary 1.2 and the remarks after Corollary 1.3) also remain unformalized.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
 | Lean 4 | Lean's kernel checked every proof in `StrongExchangeTJ` | passed |
-| nanoda | an independent proof checker, run alongside Comparator | passed |
-| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| nanoda and con-ron | independent proof checkers verified the exported proofs of the 6 compared theorems | passed |
+| Comparator | the 6 proved theorems match their stated Lean declarations in `RegistryChallenge.lean` | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again for the 6 compared theorems in its entry | registered 2026-12-25 |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_strong-exchange-phase-separation-t-j-model/
 <!-- LIVE-LINKS-END -->
